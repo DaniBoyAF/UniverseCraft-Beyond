@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:titanium_ingot"
+    },
+    {
+      "item": "universecraft_beyond:titanium_ingot"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:titanium_plate",
+    "count": 2
+  }
+}
