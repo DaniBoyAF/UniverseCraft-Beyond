@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "universecraft_beyond:tin_ingot"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:tin_block"
+  }
+}

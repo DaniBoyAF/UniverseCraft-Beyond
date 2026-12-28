@@ -3,6 +3,13 @@
   "values": [
     "universecraft_beyond:titanium_ore",
     "universecraft_beyond:deepslate_titanium_ore",
-    "universecraft_beyond:titanium_block"
+    "universecraft_beyond:titanium_block",
+    "universecraft_beyond:dense_titanium_ore",
+    "universecraft_beyond:raw_titanium_block",
+    "universecraft_beyond:tin_ore",
+    "universecraft_beyond:deepslate_tin_ore",
+    "universecraft_beyond:tin_block",
+    "universecraft_beyond:silicon_ore",
+    "universecraft_beyond:deepslate_silicon_ore"
   ]
 }

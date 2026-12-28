@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "universecraft_beyond:tin_ore",
+    "universecraft_beyond:deepslate_tin_ore",
+    "universecraft_beyond:tin_block"
+  ]
+}

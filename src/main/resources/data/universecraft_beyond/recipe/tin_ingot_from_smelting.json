@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "universecraft_beyond:raw_tin"
+  },
+  "result": {
+    "id": "universecraft_beyond:tin_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

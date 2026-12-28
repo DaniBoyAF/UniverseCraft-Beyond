@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "universecraft_beyond:raw_titanium"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:raw_titanium_block",
+    "count": 1
+  }
+}

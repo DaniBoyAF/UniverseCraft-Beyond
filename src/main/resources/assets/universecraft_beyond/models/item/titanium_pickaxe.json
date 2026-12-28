@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "universecraft_beyond:item/titanium_pickaxe"
+  }
+}
