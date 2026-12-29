@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:lead_ingot"
+    },
+    {
+      "item": "universecraft_beyond:lead_ingot"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:lead_plate"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "universecraft_beyond:block/molten_lead_still"
+  }
+}

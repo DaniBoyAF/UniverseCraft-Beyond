@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "STS",
+    "CFC",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "T": {
+      "item": "universecraft_beyond:thermometer"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "W": {
+      "item": "universecraft_beyond:basic_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:heater"
+  }
+}

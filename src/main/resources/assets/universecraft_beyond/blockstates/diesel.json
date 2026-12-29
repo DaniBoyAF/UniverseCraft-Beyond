@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=1": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=2": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=3": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=4": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=5": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=6": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=7": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=8": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=9": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=10": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=11": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=12": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=13": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=14": {
+      "model": "universecraft_beyond:block/diesel"
+    },
+    "level=15": {
+      "model": "universecraft_beyond:block/diesel"
+    }
+  }
+}

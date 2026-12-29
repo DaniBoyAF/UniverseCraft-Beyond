@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "universecraft_beyond:titanium_ore",
+    "universecraft_beyond:deepslate_titanium_ore",
+    "universecraft_beyond:dense_titanium_ore"
+  ]
+}

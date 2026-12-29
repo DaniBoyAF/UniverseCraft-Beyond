@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    {
+      "item": "universecraft_beyond:steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:steel_plate"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:lpg"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:plastic",
+    "count": 2
+  }
+}

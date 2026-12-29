@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "universecraft_beyond:block/aluminum_pipe",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "universecraft_beyond:block/aluminum_pipe"
+    },
+    "axis=z": {
+      "model": "universecraft_beyond:block/aluminum_pipe",
+      "x": 90
+    }
+  }
+}

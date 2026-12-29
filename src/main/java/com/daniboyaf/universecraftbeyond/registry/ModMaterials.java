@@ -128,4 +128,30 @@ public class ModMaterials {
                             ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "copper"))),
                     0.0F,
                     0.0F));
+
+    // Ferramentas de aco: entre ferro e diamante.
+    public static final Tier STEEL_TIER = new Tier() {
+        @Override public int getUses() { return 700; }
+        @Override public float getSpeed() { return 7.0F; }
+        @Override public float getAttackDamageBonus() { return 3.0F; }
+        @Override public TagKey<Block> getIncorrectBlocksForDrops() { return TagKey.create(net.minecraft.core.registries.Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "incorrect_for_steel_tool")); }
+        @Override public int getEnchantmentValue() { return 14; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(ModItems.STEEL_INGOT.get()); }
+    };
+
+    // Armadura de aco: defesa 3/7/5/3 = 18 no total (ferro 15, diamante 20).
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> STEEL_ARMOR =
+            ARMOR_MATERIALS.register("steel", () -> new ArmorMaterial(
+                    Map.of(
+                            ArmorItem.Type.HELMET, 3,
+                            ArmorItem.Type.CHESTPLATE, 7,
+                            ArmorItem.Type.LEGGINGS, 5,
+                            ArmorItem.Type.BOOTS, 3),
+                    14,
+                    SoundEvents.ARMOR_EQUIP_IRON,
+                    () -> Ingredient.of(ModItems.STEEL_INGOT.get()),
+                    List.of(new ArmorMaterial.Layer(
+                            ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "steel"))),
+                    1.0F,
+                    0.0F));
 }

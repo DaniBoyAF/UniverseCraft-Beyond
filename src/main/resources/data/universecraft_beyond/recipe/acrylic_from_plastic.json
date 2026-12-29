@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "universecraft_beyond:plastic"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:acrylic",
+    "count": 4
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "universecraft_beyond:raw_aluminum"
+  },
+  "result": {
+    "id": "universecraft_beyond:aluminum_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

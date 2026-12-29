@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " GS",
+    " RS",
+    "S S"
+  ],
+  "key": {
+    "G": {
+      "item": "universecraft_beyond:reinforced_glass"
+    },
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:steel_portable_thermometer"
+  }
+}

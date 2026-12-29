@@ -4,11 +4,14 @@ package com.daniboyaf.universecraftbeyond;
 
 import org.slf4j.Logger;
 
+import com.daniboyaf.universecraftbeyond.registry.ModBlockEntities;
 import com.daniboyaf.universecraftbeyond.registry.ModBlocks;
 import com.daniboyaf.universecraftbeyond.registry.ModCreativeTabs;
 import com.daniboyaf.universecraftbeyond.registry.ModFeatures;
+import com.daniboyaf.universecraftbeyond.registry.ModFluids;
 import com.daniboyaf.universecraftbeyond.registry.ModItems;
 import com.daniboyaf.universecraftbeyond.registry.ModMaterials;
+import com.daniboyaf.universecraftbeyond.registry.ModMenus;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +32,37 @@ public class UniverseCraftBeyond {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         ModFeatures.FEATURES.register(modEventBus);
+        ModFluids.FLUID_TYPES.register(modEventBus);
+        ModFluids.FLUIDS.register(modEventBus);
+        modEventBus.addListener(ModFluids::registerClientExtensions);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) -> {
+            event.register(ModMenus.FABRICATOR.get(),
+                    com.daniboyaf.universecraftbeyond.client.FabricatorScreen::new);
+            event.register(ModMenus.SOLAR.get(),
+                    com.daniboyaf.universecraftbeyond.client.SolarScreen::new);
+        });
+        modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) ->
+                event.enqueueWork(() -> net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+                        ModBlockEntities.SOLAR_PANEL.get(),
+                        com.daniboyaf.universecraftbeyond.client.SolarPanelRenderer::new)));
+        modEventBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) -> {
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    ModBlockEntities.OIL_PUMP.get(), (be, side) -> be.tank);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    ModBlockEntities.OIL_TANK.get(), (be, side) -> be.tank);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    ModBlockEntities.DECANTER.get(), (be, side) -> be.oilTank);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    ModBlockEntities.GENERATOR.get(), (be, side) -> be.tank);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                    ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                    ModBlockEntities.SOLAR_PANEL.get(), (be, side) -> be.energy);
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    ModBlockEntities.INDUSTRIAL_TANK.get(), (be, side) -> be.tank);
+        });
 
         LOGGER.info("UniverseCraft: Beyond carregado - rumo as estrelas!");
     }

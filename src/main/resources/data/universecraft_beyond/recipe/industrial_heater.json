@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "STS",
+    "CHC",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "T": {
+      "item": "universecraft_beyond:steel_thermometer"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "H": {
+      "item": "universecraft_beyond:heater"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:industrial_heater"
+  }
+}

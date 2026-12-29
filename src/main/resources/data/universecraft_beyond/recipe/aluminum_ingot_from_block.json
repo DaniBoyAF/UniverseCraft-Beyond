@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:aluminum_block"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:aluminum_ingot",
+    "count": 9
+  }
+}

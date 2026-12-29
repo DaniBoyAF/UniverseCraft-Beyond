@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "SRS",
+    "CTP"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "G": {
+      "item": "universecraft_beyond:reinforced_glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "T": {
+      "item": "universecraft_beyond:thermometer"
+    },
+    "P": {
+      "item": "universecraft_beyond:steel_plate"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:steel_thermometer"
+  }
+}
