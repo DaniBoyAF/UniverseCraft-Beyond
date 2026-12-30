@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "universecraft_beyond:block/depth_zirconium_ore"
+  }
+}

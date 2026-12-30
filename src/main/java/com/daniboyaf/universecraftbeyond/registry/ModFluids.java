@@ -115,6 +115,62 @@ public class ModFluids {
     public static final BaseFlowingFluid.Properties NITROGEN_PROPERTIES = new BaseFlowingFluid.Properties(
             NITROGEN_TYPE, NITROGEN, FLOWING_NITROGEN).explosionResistance(100.0F);
 
+
+    public static final DeferredHolder<FluidType, FluidType> HYDROGEN_TYPE = FLUID_TYPES.register("hydrogen",
+            () -> new FluidType(FluidType.Properties.create().density(-120).viscosity(100).temperature(290)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> HYDROGEN = FLUIDS.register("hydrogen",
+            () -> new BaseFlowingFluid.Source(ModFluids.HYDROGEN_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HYDROGEN = FLUIDS.register("flowing_hydrogen",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.HYDROGEN_PROPERTIES));
+    public static final BaseFlowingFluid.Properties HYDROGEN_PROPERTIES = new BaseFlowingFluid.Properties(
+            HYDROGEN_TYPE, HYDROGEN, FLOWING_HYDROGEN).explosionResistance(100.0F);
+
+    public static final DeferredHolder<FluidType, FluidType> METHANE_TYPE = FLUID_TYPES.register("methane",
+            () -> new FluidType(FluidType.Properties.create().density(-80).viscosity(100).temperature(290)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> METHANE = FLUIDS.register("methane",
+            () -> new BaseFlowingFluid.Source(ModFluids.METHANE_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_METHANE = FLUIDS.register("flowing_methane",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.METHANE_PROPERTIES));
+    public static final BaseFlowingFluid.Properties METHANE_PROPERTIES = new BaseFlowingFluid.Properties(
+            METHANE_TYPE, METHANE, FLOWING_METHANE).explosionResistance(100.0F);
+
+    public static final DeferredHolder<FluidType, FluidType> CARBON_DIOXIDE_TYPE = FLUID_TYPES.register("carbon_dioxide",
+            () -> new FluidType(FluidType.Properties.create().density(-60).viscosity(100).temperature(290)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> CARBON_DIOXIDE = FLUIDS.register("carbon_dioxide",
+            () -> new BaseFlowingFluid.Source(ModFluids.CARBON_DIOXIDE_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_CARBON_DIOXIDE = FLUIDS.register("flowing_carbon_dioxide",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.CARBON_DIOXIDE_PROPERTIES));
+    public static final BaseFlowingFluid.Properties CARBON_DIOXIDE_PROPERTIES = new BaseFlowingFluid.Properties(
+            CARBON_DIOXIDE_TYPE, CARBON_DIOXIDE, FLOWING_CARBON_DIOXIDE).explosionResistance(100.0F);
+
+    public static final DeferredHolder<FluidType, FluidType> ARGON_TYPE = FLUID_TYPES.register("argon",
+            () -> new FluidType(FluidType.Properties.create().density(-70).viscosity(100).temperature(290)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> ARGON = FLUIDS.register("argon",
+            () -> new BaseFlowingFluid.Source(ModFluids.ARGON_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ARGON = FLUIDS.register("flowing_argon",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.ARGON_PROPERTIES));
+    public static final BaseFlowingFluid.Properties ARGON_PROPERTIES = new BaseFlowingFluid.Properties(
+            ARGON_TYPE, ARGON, FLOWING_ARGON).explosionResistance(100.0F);
+
+    public static final DeferredHolder<FluidType, FluidType> HELIUM_TYPE = FLUID_TYPES.register("helium",
+            () -> new FluidType(FluidType.Properties.create().density(-130).viscosity(100).temperature(290)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> HELIUM = FLUIDS.register("helium",
+            () -> new BaseFlowingFluid.Source(ModFluids.HELIUM_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HELIUM = FLUIDS.register("flowing_helium",
+            () -> new BaseFlowingFluid.Flowing(ModFluids.HELIUM_PROPERTIES));
+    public static final BaseFlowingFluid.Properties HELIUM_PROPERTIES = new BaseFlowingFluid.Properties(
+            HELIUM_TYPE, HELIUM, FLOWING_HELIUM).explosionResistance(100.0F);
+
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override
@@ -175,5 +231,45 @@ public class ModFluids {
                 return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/nitrogen_still");
             }
         }, NITROGEN_TYPE.get());
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/hydrogen_still");
+            }
+            @Override public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/hydrogen_still");
+            }
+        }, HYDROGEN_TYPE.get());
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/methane_still");
+            }
+            @Override public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/methane_still");
+            }
+        }, METHANE_TYPE.get());
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/carbon_dioxide_still");
+            }
+            @Override public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/carbon_dioxide_still");
+            }
+        }, CARBON_DIOXIDE_TYPE.get());
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/argon_still");
+            }
+            @Override public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/argon_still");
+            }
+        }, ARGON_TYPE.get());
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/helium_still");
+            }
+            @Override public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(UniverseCraftBeyond.MODID, "block/helium_still");
+            }
+        }, HELIUM_TYPE.get());
     }
 }

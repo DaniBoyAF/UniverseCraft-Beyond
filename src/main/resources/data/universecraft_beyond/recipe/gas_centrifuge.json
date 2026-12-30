@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "ACA",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    },
+    "A": {
+      "item": "universecraft_beyond:aluminum_ingot"
+    },
+    "C": {
+      "item": "universecraft_beyond:copper_coil"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:gas_centrifuge",
+    "count": 1
+  }
+}

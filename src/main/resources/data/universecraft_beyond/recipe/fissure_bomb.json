@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TUT",
+    "TTT"
+  ],
+  "key": {
+    "T": "universecraft_beyond:c4_block",
+    "U": "universecraft_beyond:uranium_block"
+  },
+  "result": {
+    "id": "universecraft_beyond:fissure_bomb",
+    "count": 1
+  }
+}

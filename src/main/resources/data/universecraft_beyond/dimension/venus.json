@@ -1,0 +1,22 @@
+{
+  "type": "universecraft_beyond:venus",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "universecraft_beyond:venus",
+      "lakes": false,
+      "features": true,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "universecraft_beyond:venus_rock",
+          "height": 40
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "universecraft_beyond:mars",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "universecraft_beyond:mars",
+      "lakes": false,
+      "features": true,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "universecraft_beyond:mars_rock",
+          "height": 40
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

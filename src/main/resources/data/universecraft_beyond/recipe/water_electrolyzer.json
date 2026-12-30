@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "FWF",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "F": {
+      "item": "universecraft_beyond:fluid_manipulator"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:water_electrolyzer",
+    "count": 1
+  }
+}

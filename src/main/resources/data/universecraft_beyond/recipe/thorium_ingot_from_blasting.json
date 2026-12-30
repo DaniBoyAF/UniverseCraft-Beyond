@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "universecraft_beyond:thorium_ore"
+  },
+  "result": {
+    "id": "universecraft_beyond:thorium_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

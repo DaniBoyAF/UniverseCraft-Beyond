@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "LWL",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "F": {
+      "item": "universecraft_beyond:copper_coil"
+    },
+    "L": {
+      "item": "minecraft:slime_ball"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:fluid_manipulator"
+  }
+}

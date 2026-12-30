@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "LSL",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "S": {
+      "item": "universecraft_beyond:raw_silicon"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:blue_solar_wafer",
+    "count": 1
+  }
+}

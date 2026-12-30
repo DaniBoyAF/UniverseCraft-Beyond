@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SVS",
+    "VWV",
+    "SVS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "V": {
+      "item": "universecraft_beyond:oxygen_vent"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:oxygen_sealer",
+    "count": 1
+  }
+}

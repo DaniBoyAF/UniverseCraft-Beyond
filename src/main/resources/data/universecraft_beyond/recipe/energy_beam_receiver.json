@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "GWG",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    },
+    "B": {
+      "item": "universecraft_beyond:battery"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:energy_beam_receiver",
+    "count": 1
+  }
+}

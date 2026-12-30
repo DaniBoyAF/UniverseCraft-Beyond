@@ -22,7 +22,23 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 // Aquecedor industrial: area selada ate 33x33x33, gasta menos que o comum
 // em relacao ao tamanho e aguenta ate -2000C, com teto de 2000 de energia
 // a cada 5 minutos no frio extremo.
-public class IndustrialHeaterBlockEntity extends BlockEntity {
+public class IndustrialHeaterBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
+    public final net.minecraft.world.inventory.ContainerData data =
+            new net.minecraft.world.inventory.ContainerData() {
+                @Override public int get(int index) { int ambient = level == null ? 24 : com.daniboyaf.universecraftbeyond.util.Temperature.of(level, worldPosition.above(17)); return index == 0 ? (sealed ? 1 : 0) : index == 1 ? ambient : index == 2 ? consumptionPer5Min(ambient) : (running ? 1 : 0); }
+                @Override public void set(int index, int value) { }
+                @Override public int getCount() { return 4; }
+            };
+
+    @Override public net.minecraft.network.chat.Component getDisplayName() {
+        return net.minecraft.network.chat.Component.literal("Aquecedor Industrial");
+    }
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id,
+            net.minecraft.world.entity.player.Inventory inventory,
+            net.minecraft.world.entity.player.Player player) {
+        return new com.daniboyaf.universecraftbeyond.menu.InfoMenu(
+                com.daniboyaf.universecraftbeyond.registry.ModMenus.INDUSTRIAL_HEATER.get(), id, inventory, this, data);
+    }
     public boolean sealed = false;
     public boolean running = false;
     private double accumulator = 0;

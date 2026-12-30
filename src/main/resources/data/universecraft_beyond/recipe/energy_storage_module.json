@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SBS",
+    "BWB",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "B": {
+      "item": "universecraft_beyond:battery"
+    },
+    "W": {
+      "item": "universecraft_beyond:basic_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:energy_storage_module",
+    "count": 1
+  }
+}

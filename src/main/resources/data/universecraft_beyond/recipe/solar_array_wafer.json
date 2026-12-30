@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "universecraft_beyond:blue_solar_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:solar_array_wafer",
+    "count": 1
+  }
+}

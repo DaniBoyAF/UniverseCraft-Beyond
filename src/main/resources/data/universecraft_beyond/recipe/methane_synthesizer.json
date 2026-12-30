@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "FWF",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "F": {
+      "item": "universecraft_beyond:fluid_manipulator"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    },
+    "C": {
+      "item": "universecraft_beyond:copper_coil"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:methane_synthesizer",
+    "count": 1
+  }
+}

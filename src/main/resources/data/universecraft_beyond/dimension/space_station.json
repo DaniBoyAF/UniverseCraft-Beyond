@@ -1,0 +1,18 @@
+{
+  "type": "universecraft_beyond:space_station",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "universecraft_beyond:space_station",
+      "lakes": false,
+      "features": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

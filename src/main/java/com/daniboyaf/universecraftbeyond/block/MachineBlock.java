@@ -1,6 +1,10 @@
 package com.daniboyaf.universecraftbeyond.block;
 
 import com.daniboyaf.universecraftbeyond.blockentity.CircuitFabricatorBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.CompressorBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.GasLiquefierBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.GenericMachineBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.OxygenCompressorBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.DecanterBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.GeneratorBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.HeaterBlockEntity;
@@ -56,7 +60,11 @@ public class MachineBlock extends BaseEntityBlock {
                 : type == 5 ? new HeaterBlockEntity(pos, state)
                 : type == 6 ? new IndustrialHeaterBlockEntity(pos, state)
                 : type == 7 ? new SolarPanelBlockEntity(pos, state)
-                : type == 8 ? new GasCollectorBlockEntity(pos, state) : new IndustrialTankBlockEntity(pos, state);
+                : type == 8 ? new GasCollectorBlockEntity(pos, state)
+                : type == 12 ? new CompressorBlockEntity(pos, state)
+                : type == 13 ? new OxygenCompressorBlockEntity(pos, state)
+                : type == 14 ? new GasLiquefierBlockEntity(pos, state)
+                : type >= 15 ? new GenericMachineBlockEntity(pos, state) : new IndustrialTankBlockEntity(pos, state);
     }
 
     @Override
@@ -75,6 +83,18 @@ public class MachineBlock extends BaseEntityBlock {
         }
         if (this.type == 2) {
             return createTickerHelper(type, ModBlockEntities.DECANTER.get(), DecanterBlockEntity::tick);
+        }
+        if (this.type >= 15) {
+            return createTickerHelper(type, ModBlockEntities.GENERIC_MACHINE.get(), GenericMachineBlockEntity::tick);
+        }
+        if (this.type == 14) {
+            return createTickerHelper(type, ModBlockEntities.GAS_LIQUEFIER.get(), GasLiquefierBlockEntity::tick);
+        }
+        if (this.type == 13) {
+            return createTickerHelper(type, ModBlockEntities.OXYGEN_COMPRESSOR.get(), OxygenCompressorBlockEntity::tick);
+        }
+        if (this.type == 12) {
+            return createTickerHelper(type, ModBlockEntities.COMPRESSOR.get(), CompressorBlockEntity::tick);
         }
         if (this.type == 3) {
             return createTickerHelper(type, ModBlockEntities.CIRCUIT_FABRICATOR.get(),
@@ -107,32 +127,20 @@ public class MachineBlock extends BaseEntityBlock {
             if (FluidUtil.interactWithFluidHandler(player, hand, generator.tank)) {
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
-            if (!level.isClientSide) {
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                        "Gerador: " + generator.tank.getFluidAmount() + "mB combustivel | "
-                                + generator.energy.getEnergyStored() + " gJ guardados"), true);
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(generator, pos);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (be instanceof HeaterBlockEntity heater) {
-            if (!level.isClientSide) {
-                int ambient = com.daniboyaf.universecraftbeyond.util.Temperature.of(level, pos.above(6));
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                        "Aquecedor: " + (heater.sealed ? "ambiente selado" : "ABERTO - nao funciona")
-                                + " | fora: " + ambient + "C | consumo: "
-                                + HeaterBlockEntity.consumptionPer5Min(ambient) + " a cada 5 min"
-                                + (heater.running ? " | aquecendo pra 22C" : "")), true);
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(heater, pos);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (be instanceof IndustrialHeaterBlockEntity heater) {
-            if (!level.isClientSide) {
-                int ambient = com.daniboyaf.universecraftbeyond.util.Temperature.of(level, pos.above(17));
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                        "Industrial: " + (heater.sealed ? "selado (33x33x33)" : "ABERTO - nao funciona")
-                                + " | fora: " + ambient + "C | consumo: "
-                                + IndustrialHeaterBlockEntity.consumptionPer5Min(ambient) + " a cada 5 min (teto 2000)"
-                                + (heater.running ? " | aquecendo pra 24C" : "")), true);
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(heater, pos);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -161,6 +169,30 @@ public class MachineBlock extends BaseEntityBlock {
                 player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                         "Tanque: " + fluid + " " + tankBe.tank.getFluidAmount() + "/"
                                 + tankBe.tank.getCapacity() + "mB"), true);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (be instanceof GenericMachineBlockEntity generic) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(generic, pos);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (be instanceof GasLiquefierBlockEntity liquefier) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(liquefier, pos);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (be instanceof OxygenCompressorBlockEntity oxygenCompressor) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(oxygenCompressor, pos);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (be instanceof CompressorBlockEntity compressor) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(compressor, pos);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }

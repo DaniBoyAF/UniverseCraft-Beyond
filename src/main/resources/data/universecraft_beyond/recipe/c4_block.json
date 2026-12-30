@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TRT",
+    "TTT"
+  ],
+  "key": {
+    "T": "universecraft_beyond:dynamite",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "universecraft_beyond:c4_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "GWG",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    },
+    "C": {
+      "item": "universecraft_beyond:copper_coil"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:energy_beam_reflector",
+    "count": 1
+  }
+}

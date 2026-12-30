@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "CSC",
+    "CCC"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:battery",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "universecraft_beyond:item/rod_zirnox_mox_fuel_depleted"
+  }
+}

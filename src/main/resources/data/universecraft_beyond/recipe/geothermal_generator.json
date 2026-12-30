@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SLS",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:geothermal_generator",
+    "count": 1
+  }
+}

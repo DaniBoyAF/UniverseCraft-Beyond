@@ -2,6 +2,10 @@ package com.daniboyaf.universecraftbeyond.registry;
 
 import com.daniboyaf.universecraftbeyond.UniverseCraftBeyond;
 import com.daniboyaf.universecraftbeyond.blockentity.CircuitFabricatorBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.CompressorBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.GasLiquefierBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.GenericMachineBlockEntity;
+import com.daniboyaf.universecraftbeyond.blockentity.OxygenCompressorBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.GeneratorBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.HeaterBlockEntity;
 import com.daniboyaf.universecraftbeyond.blockentity.IndustrialHeaterBlockEntity;
@@ -58,4 +62,20 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("industrial_tank", () -> BlockEntityType.Builder
                     .of(IndustrialTankBlockEntity::new, ModBlocks.BASIC_TANK.get(),
                             ModBlocks.GAS_TANK.get(), ModBlocks.CRYOGENIC_TANK.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressorBlockEntity>> COMPRESSOR =
+            BLOCK_ENTITIES.register("compressor", () -> BlockEntityType.Builder
+                    .of(CompressorBlockEntity::new, ModBlocks.COMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenCompressorBlockEntity>> OXYGEN_COMPRESSOR =
+            BLOCK_ENTITIES.register("oxygen_compressor", () -> BlockEntityType.Builder
+                    .of(OxygenCompressorBlockEntity::new, ModBlocks.OXYGEN_COMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GasLiquefierBlockEntity>> GAS_LIQUEFIER =
+            BLOCK_ENTITIES.register("gas_liquefier", () -> BlockEntityType.Builder
+                    .of(GasLiquefierBlockEntity::new, ModBlocks.GAS_LIQUEFIER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GenericMachineBlockEntity>> GENERIC_MACHINE =
+            BLOCK_ENTITIES.register("generic_machine", () -> BlockEntityType.Builder
+                    .of(GenericMachineBlockEntity::new, ModBlocks.ALUMINUM_WIRE.get(), ModBlocks.HEAVY_ALUMINUM_WIRE.get(), ModBlocks.BATTERY_BLOCK.get(), ModBlocks.ENERGY_STORAGE_MODULE.get(), ModBlocks.BASIC_SOLAR_PANEL.get(), ModBlocks.COAL_GENERATOR.get(), ModBlocks.GEOTHERMAL_GENERATOR.get(), ModBlocks.OXYGEN_FAN.get(), ModBlocks.OXYGEN_VENT.get(), ModBlocks.OXYGEN_CONCENTRATOR.get(), ModBlocks.OXYGEN_PIPE.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.OXYGEN_SEALER.get(), ModBlocks.OXYGEN_BUBBLE_DISTRIBUTOR.get(), ModBlocks.OXYGEN_DECOMPRESSOR.get(), ModBlocks.OXYGEN_DETECTOR.get(), ModBlocks.REFINERY.get(), ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.ELECTRIC_ARC_FURNACE.get(), ModBlocks.DECONSTRUCTOR.get(), ModBlocks.WATER_ELECTROLYZER.get(), ModBlocks.METHANE_SYNTHESIZER.get(), ModBlocks.TERRAFORMER.get(), ModBlocks.NASA_WORKBENCH.get(), ModBlocks.FUEL_LOADER.get(), ModBlocks.SEALABLE_ALUMINUM_WIRE.get(), ModBlocks.SWITCHABLE_ALUMINUM_WIRE.get(), ModBlocks.ENERGY_STORAGE_CLUSTER.get(), ModBlocks.ENERGY_BEAM_RECEIVER.get(), ModBlocks.ENERGY_BEAM_REFLECTOR.get(), ModBlocks.HYDROGEN_PIPE.get(), ModBlocks.SEALABLE_OXYGEN_PIPE.get(), ModBlocks.OXYGEN_STORAGE_MODULE.get()).build(null));
 }

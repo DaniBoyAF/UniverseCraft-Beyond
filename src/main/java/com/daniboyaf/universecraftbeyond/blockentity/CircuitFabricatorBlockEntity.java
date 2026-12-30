@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 // Fabricador de circuitos: consome os ingredientes do inventario e fabrica
-// wafer basico (2 silicio + redstone + tocha de redstone + diamante) ou
+// wafer basico (2 silicio bruto + redstone + tocha de redstone + diamante) ou
 // avancado (wafer basico + ouro + lapis + redstone), em 10 segundos.
 public class CircuitFabricatorBlockEntity extends BlockEntity
         implements net.minecraft.world.MenuProvider {
@@ -25,11 +25,15 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
             new net.neoforged.neoforge.items.ItemStackHandler(6) {
                 @Override protected void onContentsChanged(int slot) { setChanged(); }
             };
+    public final net.neoforged.neoforge.energy.EnergyStorage energy =
+            new net.neoforged.neoforge.energy.EnergyStorage(10000, 1000, 1000);
     public final net.minecraft.world.inventory.ContainerData data =
             new net.minecraft.world.inventory.ContainerData() {
-                @Override public int get(int index) { return index == 0 ? progress : 200; }
+                @Override public int get(int index) {
+                    return index == 0 ? progress : index == 1 ? 200 : energy.getEnergyStored();
+                }
                 @Override public void set(int index, int value) { if (index == 0) progress = value; }
-                @Override public int getCount() { return 2; }
+                @Override public int getCount() { return 3; }
             };
 
     @Override
@@ -98,11 +102,11 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
             take(player, Items.REDSTONE, 1);
             pending = 2;
         } else {
-            if (!has(player, ModItems.SILICON.get(), 2) || !has(player, Items.REDSTONE, 1)
+            if (!has(player, ModItems.RAW_SILICON.get(), 2) || !has(player, Items.REDSTONE, 1)
                     || !has(player, Items.REDSTONE_TORCH, 1) || !has(player, Items.DIAMOND, 1)) {
-                return "Basico precisa: 2 silicio + 1 redstone + 1 tocha de redstone + 1 diamante.";
+                return "Basico precisa: 2 silicio bruto + 1 redstone + 1 tocha de redstone + 1 diamante.";
             }
-            take(player, ModItems.SILICON.get(), 2);
+            take(player, ModItems.RAW_SILICON.get(), 2);
             take(player, Items.REDSTONE, 1);
             take(player, Items.REDSTONE_TORCH, 1);
             take(player, Items.DIAMOND, 1);
@@ -146,9 +150,9 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
             return;
         }
         if (be.pending == 0 && be.items.getStackInSlot(5).isEmpty()) {
-            if (be.countInSlots(ModItems.SILICON.get()) >= 2 && be.countInSlots(Items.REDSTONE) >= 1
+            if (be.countInSlots(ModItems.RAW_SILICON.get()) >= 2 && be.countInSlots(Items.REDSTONE) >= 1
                     && be.countInSlots(Items.REDSTONE_TORCH) >= 1 && be.countInSlots(Items.DIAMOND) >= 1) {
-                be.consumeFromSlots(ModItems.SILICON.get(), 2);
+                be.consumeFromSlots(ModItems.RAW_SILICON.get(), 2);
                 be.consumeFromSlots(Items.REDSTONE, 1);
                 be.consumeFromSlots(Items.REDSTONE_TORCH, 1);
                 be.consumeFromSlots(Items.DIAMOND, 1);
@@ -164,9 +168,25 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
                 be.progress = 0;
             }
         }
+        // Puxa energia de gerador/painel encostado.
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            var storage = level.getCapability(
+                    net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                    pos.relative(dir), dir.getOpposite());
+            if (storage != null) {
+                int moved = storage.extractEnergy(100, true);
+                if (moved > 0) {
+                    be.energy.receiveEnergy(storage.extractEnergy(moved, false), false);
+                }
+            }
+        }
         if (be.pending == 0) {
             return;
         }
+        if (be.energy.extractEnergy(5, true) < 5) {
+            return; // sem energia, pausa igual ao Galacticraft
+        }
+        be.energy.extractEnergy(5, false);
         if (++be.progress >= 200) {
             Item result = be.pending == 1 ? ModItems.BASIC_WAFER.get() : ModItems.ADVANCED_WAFER.get();
             be.pending = 0;
@@ -180,6 +200,7 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("items", items.serializeNBT(registries));
+        tag.put("energy", energy.serializeNBT(registries));
         tag.putInt("pending", pending);
         tag.putInt("progress", progress);
     }
@@ -188,6 +209,7 @@ public class CircuitFabricatorBlockEntity extends BlockEntity
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         items.deserializeNBT(registries, tag.getCompound("items"));
+        energy.deserializeNBT(registries, tag.get("energy"));
         pending = tag.getInt("pending");
         progress = tag.getInt("progress");
     }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:uranium_238"
+    },
+    {
+      "item": "universecraft_beyond:uranium_238"
+    },
+    {
+      "item": "universecraft_beyond:uranium_238"
+    },
+    {
+      "item": "universecraft_beyond:uranium_238"
+    },
+    {
+      "item": "universecraft_beyond:uranium_238"
+    },
+    {
+      "item": "universecraft_beyond:uranium_235"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:uranium_fuel",
+    "count": 1
+  }
+}

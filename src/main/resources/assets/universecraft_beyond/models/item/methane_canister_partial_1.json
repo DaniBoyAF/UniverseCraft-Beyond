@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "universecraft_beyond:item/methane_canister_partial_1"
+  }
+}

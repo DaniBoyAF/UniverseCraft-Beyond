@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafuraniumg_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "universecraft_beyond:uranium_ingot"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:uranium_block"
+  }
+}

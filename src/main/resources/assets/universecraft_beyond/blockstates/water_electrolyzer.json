@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "universecraft_beyond:block/water_electrolyzer"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "universecraft_beyond:block/asteroid_ilmenite_ore"
+  }
+}

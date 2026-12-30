@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "universecraft_beyond:item/schematic_rocket_t2"
+  }
+}

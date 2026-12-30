@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:steel_pole",
+    "count": 4
+  }
+}

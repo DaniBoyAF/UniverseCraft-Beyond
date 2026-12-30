@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "universecraft_beyond:energy_storage_module"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:energy_storage_cluster",
+    "count": 1
+  }
+}

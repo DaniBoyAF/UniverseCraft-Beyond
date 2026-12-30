@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SRS",
+    "SSS"
+  ],
+  "key": {
+    "S": "universecraft_beyond:steel_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "universecraft_beyond:solar_boiler",
+    "count": 1
+  }
+}

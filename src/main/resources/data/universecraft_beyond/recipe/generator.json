@@ -19,7 +19,7 @@
       "item": "minecraft:furnace"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "universecraft_beyond:copper_coil"
     }
   },
   "result": {

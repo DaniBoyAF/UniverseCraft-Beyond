@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "universecraft_beyond:aluminum_wire"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:heavy_aluminum_wire",
+    "count": 3
+  }
+}

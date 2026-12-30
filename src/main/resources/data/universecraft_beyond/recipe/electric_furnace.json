@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SFS",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "W": {
+      "item": "universecraft_beyond:basic_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:electric_furnace",
+    "count": 1
+  }
+}

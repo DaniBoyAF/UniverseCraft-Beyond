@@ -15,7 +15,23 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 // Gerador a combustivel: queima gasolina/querosene/diesel/petroleo e gera
 // energia (gJ). Tanque de 16 baldes, bateria interna de 500.000.
-public class GeneratorBlockEntity extends BlockEntity {
+public class GeneratorBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
+    public final net.minecraft.world.inventory.ContainerData data =
+            new net.minecraft.world.inventory.ContainerData() {
+                @Override public int get(int index) { return index == 0 ? tank.getFluidAmount() : index == 1 ? energy.getEnergyStored() : index == 2 ? lastRate : 0; }
+                @Override public void set(int index, int value) { }
+                @Override public int getCount() { return 4; }
+            };
+
+    @Override public net.minecraft.network.chat.Component getDisplayName() {
+        return net.minecraft.network.chat.Component.literal("Gerador a Combustivel");
+    }
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id,
+            net.minecraft.world.entity.player.Inventory inventory,
+            net.minecraft.world.entity.player.Player player) {
+        return new com.daniboyaf.universecraftbeyond.menu.InfoMenu(
+                com.daniboyaf.universecraftbeyond.registry.ModMenus.GENERATOR.get(), id, inventory, this, data);
+    }
     public final FluidTank tank = new FluidTank(16000,
             s -> s.is(ModFluids.GASOLINE.get()) || s.is(ModFluids.FUEL.get())
                     || s.is(ModFluids.DIESEL.get()) || s.is(ModFluids.OIL.get())) {
@@ -31,6 +47,8 @@ public class GeneratorBlockEntity extends BlockEntity {
         }
     };
 
+    public int lastRate = 0;
+
     public GeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GENERATOR.get(), pos, state);
     }
@@ -39,6 +57,7 @@ public class GeneratorBlockEntity extends BlockEntity {
         if (level.isClientSide) {
             return;
         }
+        be.lastRate = 0;
         // Queima 1mB por tick gerando conforme o combustivel.
         if (!be.tank.isEmpty() && be.energy.getEnergyStored() < be.energy.getMaxEnergyStored()) {
             var fluid = be.tank.getFluid().getFluid();
@@ -47,6 +66,7 @@ public class GeneratorBlockEntity extends BlockEntity {
                     : fluid == ModFluids.DIESEL.get() ? 25 : 10;
             be.tank.drain(1, IFluidHandler.FluidAction.EXECUTE);
             be.energy.receiveEnergy(rate, false);
+            be.lastRate = rate * 20;
             be.setChanged();
         }
     }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SAS",
+    "ABA",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:compressed_steel"
+    },
+    "A": {
+      "item": "universecraft_beyond:compressed_aluminum"
+    },
+    "B": {
+      "item": "universecraft_beyond:compressed_bronze"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:heavy_plate"
+  }
+}

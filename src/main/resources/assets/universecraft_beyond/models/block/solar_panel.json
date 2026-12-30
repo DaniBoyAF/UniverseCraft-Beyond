@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "universecraft_beyond:block/solar_panel"
+    "up": "universecraft_beyond:block/solar_top",
+    "down": "universecraft_beyond:block/solar_base",
+    "north": "universecraft_beyond:block/solar_base",
+    "south": "universecraft_beyond:block/solar_base",
+    "east": "universecraft_beyond:block/solar_base",
+    "west": "universecraft_beyond:block/solar_base",
+    "particle": "universecraft_beyond:block/solar_base"
   }
 }

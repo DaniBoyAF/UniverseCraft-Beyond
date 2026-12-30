@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 // (leste de manha, deitada no meio-dia, oeste a tarde).
 public class SolarPanelRenderer implements BlockEntityRenderer<SolarPanelBlockEntity> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
-            UniverseCraftBeyond.MODID, "textures/block/solar_panel.png");
+            UniverseCraftBeyond.MODID, "textures/block/solar_plate.png");
 
     public SolarPanelRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -25,19 +25,20 @@ public class SolarPanelRenderer implements BlockEntityRenderer<SolarPanelBlockEn
     @Override
     public void render(SolarPanelBlockEntity be, float partialTick, PoseStack pose,
             MultiBufferSource buffers, int light, int overlay) {
+        light = 15728880; // placa sempre clara, sem ficar preta
         Level level = be.getLevel();
         float angle = 0;
         if (level != null) {
             long time = level.getDayTime() % 24000L;
             angle = (time / 12000.0F) * 180.0F - 90.0F;
-            angle = Math.max(-70, Math.min(70, angle));
+            angle = Math.max(-55, Math.min(55, angle));
         }
         VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         pose.pushPose();
-        pose.translate(0.5, 1.05, 0.5);
+        pose.translate(0.5, 2.3, 0.5);
         pose.mulPose(Axis.ZP.rotationDegrees(angle));
         // placa 1.4 x 0.06 x 1.0
-        float x = 0.7F, y = 0.03F, z = 0.5F;
+        float x = 1.1F, y = 0.03F, z = 0.65F;
         quad(consumer, pose, -x, y, -z, x, y, -z, x, y, z, -x, y, z, light, overlay, 0, 1, 0);
         quad(consumer, pose, -x, -y, z, x, -y, z, x, -y, -z, -x, -y, -z, light, overlay, 0, -1, 0);
         quad(consumer, pose, -x, -y, -z, x, -y, -z, x, y, -z, -x, y, -z, light, overlay, 0, 0, -1);
@@ -49,10 +50,10 @@ public class SolarPanelRenderer implements BlockEntityRenderer<SolarPanelBlockEn
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         float m = 0.09F;
-        quad(consumer, pose, -m, 0, -m, m, 0, -m, m, 0.55F, -m, -m, 0.55F, -m, light, overlay, 0, 0, -1);
-        quad(consumer, pose, m, 0, m, -m, 0, m, -m, 0.55F, m, m, 0.55F, m, light, overlay, 0, 0, 1);
-        quad(consumer, pose, -m, 0, m, -m, 0, -m, -m, 0.55F, -m, -m, 0.55F, m, light, overlay, -1, 0, 0);
-        quad(consumer, pose, m, 0, -m, m, 0, m, m, 0.55F, m, m, 0.55F, -m, light, overlay, 1, 0, 0);
+        quad(consumer, pose, -m, 0, -m, m, 0, -m, m, 1.8F, -m, -m, 1.8F, -m, light, overlay, 0, 0, -1);
+        quad(consumer, pose, m, 0, m, -m, 0, m, -m, 1.8F, m, m, 1.8F, m, light, overlay, 0, 0, 1);
+        quad(consumer, pose, -m, 0, m, -m, 0, -m, -m, 1.8F, -m, -m, 1.8F, m, light, overlay, -1, 0, 0);
+        quad(consumer, pose, m, 0, -m, m, 0, m, m, 1.8F, m, m, 1.8F, -m, light, overlay, 1, 0, 0);
         pose.popPose();
     }
 

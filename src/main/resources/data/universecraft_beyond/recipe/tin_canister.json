@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T T",
+    "T T",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "universecraft_beyond:tin_plate"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:tin_canister",
+    "count": 4
+  }
+}

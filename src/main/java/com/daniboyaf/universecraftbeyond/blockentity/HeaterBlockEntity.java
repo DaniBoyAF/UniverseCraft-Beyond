@@ -22,7 +22,23 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 // Aquecedor de ambiente: so funciona em espaco selado (ate 11x11x11).
 // Quanto mais frio la fora, mais energia gasta, ate o teto de
 // 1000 de energia a cada 5 minutos no frio extremo.
-public class HeaterBlockEntity extends BlockEntity {
+public class HeaterBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
+    public final net.minecraft.world.inventory.ContainerData data =
+            new net.minecraft.world.inventory.ContainerData() {
+                @Override public int get(int index) { int ambient = level == null ? 22 : com.daniboyaf.universecraftbeyond.util.Temperature.of(level, worldPosition.above(6)); return index == 0 ? (sealed ? 1 : 0) : index == 1 ? ambient : index == 2 ? consumptionPer5Min(ambient) : (running ? 1 : 0); }
+                @Override public void set(int index, int value) { }
+                @Override public int getCount() { return 4; }
+            };
+
+    @Override public net.minecraft.network.chat.Component getDisplayName() {
+        return net.minecraft.network.chat.Component.literal("Aquecedor de Ambiente");
+    }
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id,
+            net.minecraft.world.entity.player.Inventory inventory,
+            net.minecraft.world.entity.player.Player player) {
+        return new com.daniboyaf.universecraftbeyond.menu.InfoMenu(
+                com.daniboyaf.universecraftbeyond.registry.ModMenus.HEATER.get(), id, inventory, this, data);
+    }
     public boolean sealed = false;
     public boolean running = false;
     private double accumulator = 0;

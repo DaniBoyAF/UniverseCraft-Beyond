@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": "universecraft_beyond:concrete_block"
+  },
+  "result": {
+    "id": "universecraft_beyond:brick_concrete_block",
+    "count": 6
+  }
+}

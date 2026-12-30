@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "universecraft_beyond:canvas"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:hazmat_helmet",
+    "count": 1
+  }
+}

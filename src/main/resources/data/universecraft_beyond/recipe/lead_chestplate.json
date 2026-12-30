@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "universecraft_beyond:lead_ingot"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:lead_chestplate",
+    "count": 1
+  }
+}

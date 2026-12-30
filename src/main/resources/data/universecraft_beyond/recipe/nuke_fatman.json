@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SUS",
+    "UTU",
+    "SUS"
+  ],
+  "key": {
+    "S": "universecraft_beyond:steel_ingot",
+    "U": "universecraft_beyond:uranium_fuel",
+    "T": "universecraft_beyond:c4_block"
+  },
+  "result": {
+    "id": "universecraft_beyond:nuke_fatman",
+    "count": 1
+  }
+}

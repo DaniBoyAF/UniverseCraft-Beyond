@@ -1,0 +1,30 @@
+{
+  "type": "universecraft_beyond:moon",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "universecraft_beyond:moon",
+      "lakes": false,
+      "features": true,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "universecraft_beyond:moon_rock",
+          "height": 40
+        },
+        {
+          "block": "universecraft_beyond:moon_dirt",
+          "height": 3
+        },
+        {
+          "block": "universecraft_beyond:moon_turf",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

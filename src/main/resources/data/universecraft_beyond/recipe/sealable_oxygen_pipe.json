@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PTP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "universecraft_beyond:oxygen_pipe"
+    },
+    "T": {
+      "item": "universecraft_beyond:tin_plate"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:sealable_oxygen_pipe",
+    "count": 3
+  }
+}

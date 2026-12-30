@@ -23,7 +23,7 @@ public class FabricatorMenu extends AbstractContainerMenu {
     public FabricatorMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
         this(id, inventory,
                 (CircuitFabricatorBlockEntity) inventory.player.level().getBlockEntity(buf.readBlockPos()),
-                new SimpleContainerData(2));
+                new SimpleContainerData(3));
     }
 
     public FabricatorMenu(int id, Inventory inventory, CircuitFabricatorBlockEntity be, ContainerData data) {
@@ -31,26 +31,30 @@ public class FabricatorMenu extends AbstractContainerMenu {
         this.blockEntity = be;
         this.data = data;
         this.access = ContainerLevelAccess.create(be.getLevel(), be.getBlockPos());
-        // 5 slots de ingrediente + 1 de saida
-        for (int i = 0; i < 5; i++) {
-            addSlot(new SlotItemHandler(be.items, i, 26 + i * 20, 35));
-        }
-        addSlot(new SlotItemHandler(be.items, 5, 143, 35) {
+        // Layout igual a imagem: diamante topo-esquerda, silicios no meio
+        // empilhados, redstone a direita, tocha topo-direita, saida a direita.
+        addSlot(new SlotItemHandler(be.items, 0, 14, 20));
+        addSlot(new SlotItemHandler(be.items, 1, 80, 44));
+        addSlot(new SlotItemHandler(be.items, 2, 80, 64));
+        addSlot(new SlotItemHandler(be.items, 3, 118, 44));
+        addSlot(new SlotItemHandler(be.items, 4, 150, 20));
+        addSlot(new SlotItemHandler(be.items, 5, 150, 84) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 118 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            addSlot(new Slot(inventory, col, 8 + col * 18, 176));
         }
         addDataSlots(data);
     }
 
     public int progress() { return data.get(0); }
     public int maxProgress() { return Math.max(1, data.get(1)); }
+    public int energy() { return data.get(2); }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {

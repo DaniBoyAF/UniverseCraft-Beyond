@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "universecraft_beyond:item/bedrock_ore_sulfuric_rare"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "universecraft_beyond:thermal_cloth"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:thermal_chestplate",
+    "count": 1
+  }
+}

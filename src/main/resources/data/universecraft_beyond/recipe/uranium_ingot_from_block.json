@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafuraniumg_shapeless",
+  "ingredients": [
+    {
+      "item": "universecraft_beyond:uranium_block"
+    }
+  ],
+  "result": {
+    "id": "universecraft_beyond:uranium_ingot",
+    "count": 9
+  }
+}

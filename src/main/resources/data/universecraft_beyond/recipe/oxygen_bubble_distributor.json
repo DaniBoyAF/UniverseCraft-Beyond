@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "CWC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "universecraft_beyond:steel_ingot"
+    },
+    "C": {
+      "item": "universecraft_beyond:oxygen_concentrator"
+    },
+    "W": {
+      "item": "universecraft_beyond:advanced_wafer"
+    }
+  },
+  "result": {
+    "id": "universecraft_beyond:oxygen_bubble_distributor",
+    "count": 1
+  }
+}
