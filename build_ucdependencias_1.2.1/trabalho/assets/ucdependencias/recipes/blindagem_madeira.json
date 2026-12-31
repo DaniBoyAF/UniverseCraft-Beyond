@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["PPP", "PCP", "PPP"], "key": {"P": {"item": "hbm:plate_steel"}, "C": {"item": "minecraft:planks", "data": 0}}, "result": {"item": "ucdependencias:blindagem_madeira"}}

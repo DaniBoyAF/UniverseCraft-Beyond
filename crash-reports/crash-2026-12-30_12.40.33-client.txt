@@ -1,0 +1,81 @@
+---- Minecraft Crash Report ----
+// Uh... Did I do that?
+
+Time: 2026-12-30 12:40:33 GFT
+Description: Initializing game
+
+java.lang.RuntimeException: java.lang.NoSuchMethodException: org.spongepowered.asm.mixin.transformer.MixinProcessor.prepareConfigs(org.spongepowered.asm.mixin.MixinEnvironment)
+    at net.minecraftforge.fml.common.Loader.handler$zza000$vanillafix$beforeConstructingMods(Loader.java:1149)
+    at net.minecraftforge.fml.common.Loader.loadMods(Loader.java:594)
+    at net.minecraftforge.fml.client.FMLClientHandler.beginMinecraftLoading(FMLClientHandler.java:232)
+    at net.minecraft.client.Minecraft.func_71384_a(Minecraft.java:467)
+    at net.minecraft.client.Minecraft.func_99999_d(Minecraft.java:3931)
+    at net.minecraft.client.main.Main.main(SourceFile:123)
+    at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke(Method.java:498)
+    at net.minecraft.launchwrapper.Launch.launch(Launch.java:135)
+    at net.minecraft.launchwrapper.Launch.main(Launch.java:28)
+Caused by: java.lang.NoSuchMethodException: org.spongepowered.asm.mixin.transformer.MixinProcessor.prepareConfigs(org.spongepowered.asm.mixin.MixinEnvironment)
+    at java.lang.Class.getDeclaredMethod(Class.java:2130)
+    at net.minecraftforge.fml.common.Loader.handler$zza000$vanillafix$beforeConstructingMods(Loader.java:1145)
+    ... 11 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+  Minecraft Version: 1.12.2
+  Operating System: Windows 11 (amd64) version 10.0
+  Java Version: 1.8.0_504, Temurin
+  Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Temurin
+  Memory: 1716276688 bytes (1636 MB) / 2147483648 bytes (2048 MB) up to 6442450944 bytes (6144 MB)
+  JVM Flags: 9 total; -Xms2G -Xmx6G -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=16M -XX:InitiatingHeapOccupancyPercent=20 -XX:G1ReservePercent=20 -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC
+  IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
+  FML: MCP 9.42 Powered by Forge 14.23.5.2859 16 mods loaded, 16 mods active
+       States: 'U' = Unloaded 'L' = Loaded 'C' = Constructed 'H' = Pre-initialized 'I' = Initialized 'J' = Post-initialized 'A' = Available 'D' = Disabled 'E' = Errored
+       
+       | State | ID                  | Version      | Source                          | Signature                                |
+       |:----- |:------------------- |:------------ |:------------------------------- |:---------------------------------------- |
+       | L     | minecraft           | 1.12.2       | minecraft.jar                   | None                                     |
+       | L     | mcp                 | 9.42         | minecraft.jar                   | None                                     |
+       | L     | FML                 | 8.0.99.99    | forge-1.12.2-14.23.5.2859.jar   | e3c3d50c7c986df74c645c0ac54639741c90a557 |
+       | L     | forge               | 14.23.5.2859 | forge-1.12.2-14.23.5.2859.jar   | e3c3d50c7c986df74c645c0ac54639741c90a557 |
+       | L     | micdoodlecore       | 4.0.7        | minecraft.jar                   | None                                     |
+       | L     | mixinbooter         | 10.7         | minecraft.jar                   | None                                     |
+       | L     | foamfixcore         | 7.7.4        | minecraft.jar                   | None                                     |
+       | L     | galacticraftcore    | 4.0.7        | Galacticraft-1.12.2-4.0.7.jar   | None                                     |
+       | L     | galacticraftplanets | 4.0.7        | Galacticraft-1.12.2-4.0.7.jar   | None                                     |
+       | L     | asmodeuscore        | 1.0.5        | AsmodeusCore-1.12.2-1.0.5.zip   | None                                     |
+       | L     | foamfix             | @VERSION@    | foamfix-0.10.15-1.12.2.zip      | None                                     |
+       | L     | galaxyspace         | 2.2.0        | GalaxySpace-1.12.2-2.2.0.jar    | None                                     |
+       | L     | hbm                 | hbm-1.8.4a-G | hbm-1.8.4a-G.jar                | None                                     |
+       | L     | hbmgccompanion      | 0.1.0        | hbmgccompanion-0.1.0.jar        | None                                     |
+       | L     | ucdependencias      | 1.0.0        | ucdependencias-1.12.2-1.0.0.zip | None                                     |
+       | L     | vanillafix          | 1.0.10-150   | VanillaFix-1.0.10-150.zip       | None                                     |
+  Loaded coremods (and transformers): MicdoodlePlugin (Galacticraft-1.12.2-4.0.7.jar)
+                                        micdoodle8.mods.miccore.MicdoodleTransformer
+                                      MixinBooter (!mixinbooter-10.7.jar)
+                                        
+                                      Do not report to Forge! (If you haven't disabled the FoamFix coremod, try disabling it in the config! Note that this bit of text will still appear.) (foamfix-0.10.15-1.12.2.zip)
+                                        pl.asie.foamfix.coremod.FoamFixTransformer
+                                      VanillaFixLoadingPlugin (VanillaFix-1.0.10-150.zip)
+  GL info: ' Vendor: 'Intel' Version: '4.6.0 - Build 31.0.101.2137' Renderer: 'Intel(R) UHD Graphics'
+  Suspected Mods: Unknown
+  Launched Version: 1.12.2-Forge14.23.5.2859
+  LWJGL: 2.9.4
+  OpenGL: Intel(R) UHD Graphics GL version 4.6.0 - Build 31.0.101.2137, Intel
+  GL Caps: Using GL 1.3 multitexturing.
+           Using GL 1.3 texture combiners.
+           Using framebuffer objects because OpenGL 3.0 is supported and separate blending is supported.
+           Shaders are available because OpenGL 2.1 is supported.
+           VBOs are available because OpenGL 1.5 is supported.
+  Using VBOs: Yes
+  Is Modded: Definitely; Client brand changed to 'fml,forge'
+  Type: Client (map_client.txt)
+  Resource Packs: 
+  Current Language: English (US)
+  Profiler Position: N/A (disabled)
+  CPU: 8x Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz

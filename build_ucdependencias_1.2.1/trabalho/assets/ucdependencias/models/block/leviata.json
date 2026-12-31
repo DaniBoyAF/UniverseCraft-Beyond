@@ -1,0 +1,4 @@
+{
+  "parent": "block/cube_all",
+  "textures": { "all": "ucdependencias:blocks/blindagem_suprema" }
+}

@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "minecraft:deep_frozen_ocean",
-  "features": "universecraft_beyond:lake_oil_frozen_ocean",
-  "step": "lakes"
-}

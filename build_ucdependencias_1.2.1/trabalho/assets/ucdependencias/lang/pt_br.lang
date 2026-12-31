@@ -1,0 +1,27 @@
+tile.ucdependencias.rocket_engine.name=Motor de Foguete (colocavel)
+tile.ucdependencias.rocket_booster.name=Booster de Foguete (colocavel)
+tile.ucdependencias.heavy_rocket_engine.name=Motor de Foguete Pesado (colocavel)
+itemGroup.universecraft=UniverseCraft
+tile.ucdependencias.blindagem_madeira.name=Blindagem de Madeira Reforcada
+tile.ucdependencias.blindagem_ferro.name=Blindagem de Ferro
+tile.ucdependencias.blindagem_aluminio.name=Blindagem de Aluminio
+tile.ucdependencias.blindagem_aco.name=Blindagem de Aco
+tile.ucdependencias.blindagem_titanio.name=Blindagem de Titanio
+tile.ucdependencias.blindagem_desh.name=Blindagem de Desh
+tile.ucdependencias.blindagem_chumbo.name=Blindagem de Chumbo Anti-Radiacao
+tile.ucdependencias.blindagem_termica.name=Blindagem Termica
+tile.ucdependencias.blindagem_suprema.name=Blindagem Suprema
+tile.ucdependencias.bomba_nuclear.name=Bomba Nuclear
+tooltip.ucdependencias.bomba_nuclear.1=Raio: 10 blocos (com fogo e pulso de radiacao HBM)
+tooltip.ucdependencias.bomba_nuclear.2=Mao vazia/redstone arma (5s); Shift+clique desarma
+tooltip.ucdependencias.bomba_nuclear.3=Chumbo/concreto do HBM segura a borda e reduz RAD
+
+tile.ucdependencias.bomba_antimateria.name=Bomba de Antimateria
+tooltip.ucdependencias.bomba_antimateria.1=Raio: 15 blocos (cratera limpa e pulso de radiacao HBM)
+tooltip.ucdependencias.bomba_antimateria.2=Mao vazia/redstone arma (6s); Shift+clique desarma
+tooltip.ucdependencias.bomba_antimateria.3=Chumbo/concreto do HBM segura a borda e reduz RAD
+
+tile.ucdependencias.leviata.name=Leviatã
+tooltip.ucdependencias.leviata.1=30 Gigatons — raio: 4.217 blocos (base Tsar 50 MT)
+tooltip.ucdependencias.leviata.2=Mao vazia/redstone arma (10s); Shift+clique desarma
+tooltip.ucdependencias.leviata.3=Escavacao persistente sob demanda por chunk

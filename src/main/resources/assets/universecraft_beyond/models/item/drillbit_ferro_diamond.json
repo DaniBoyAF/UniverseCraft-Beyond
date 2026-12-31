@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "universecraft_beyond:item/drillbit_ferro_diamond"
-  }
-}

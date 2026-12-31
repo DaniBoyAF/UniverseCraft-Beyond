@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_overworld",
-  "features": "universecraft_beyond:ore_depth_zirconium",
-  "step": "underground_ores"
-}

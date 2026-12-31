@@ -1,0 +1,9 @@
+[{
+  "modid": "ucdependencias",
+  "name": "UniverseCraft Dependencias",
+  "description": "Liga Galacticraft x HBM: placa pesada exige hbm:plate_steel; stamps da prensa com receitas usando itens do GC; motores do GC colocaveis em qualquer superficie; comando /ucaltura ate y=1000.",
+  "version": "1.2.1",
+  "mcversion": "1.12.2",
+  "authorList": ["Daniel / Muso"],
+  "dependencies": ["galacticraftcore", "galacticraftplanets", "hbm"]
+}]

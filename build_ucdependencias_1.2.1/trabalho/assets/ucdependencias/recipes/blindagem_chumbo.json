@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["PPP", "PCP", "PPP"], "key": {"P": {"item": "hbm:plate_steel"}, "C": {"item": "hbm:ingot_lead"}}, "result": {"item": "ucdependencias:blindagem_chumbo"}}

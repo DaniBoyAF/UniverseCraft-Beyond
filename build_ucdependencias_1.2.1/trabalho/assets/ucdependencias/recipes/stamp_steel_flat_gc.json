@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "galacticraftcore:basic_item",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "hbm:stamp_steel_flat"
+  }
+}

@@ -1,0 +1,160 @@
+---- Minecraft Crash Report ----
+
+WARNING: coremods are present:
+  MicdoodlePlugin (Galacticraft-1.12.2-4.0.7.jar)
+  MixinBooter (!mixinbooter-10.7.jar)
+  Do not report to Forge! (If you haven't disabled the FoamFix coremod, try disabling it in the config! Note that this bit of text will still appear.) (foamfix-0.10.15-1.12.2.zip)
+  AssetPlugin (StarMaker-1.12.2-1.0.5.zip)
+Contact their authors BEFORE contacting forge
+
+// You're mean.
+
+Time: 12/31/26 4:47 PM
+Description: Ticking entity
+
+java.lang.NullPointerException: Ticking entity
+	at starmaker.dimension.WorldProviderBody.genSettings(WorldProviderBody.java:282)
+	at asmodeuscore.core.astronomy.dimension.world.worldengine.WE_ChunkProviderSpace.<init>(WE_ChunkProviderSpace.java:86)
+	at asmodeuscore.core.astronomy.dimension.world.worldengine.WE_WorldProviderSpace.func_186060_c(WE_WorldProviderSpace.java:95)
+	at net.minecraft.world.WorldServer.func_72970_h(WorldServer.java:848)
+	at net.minecraft.world.WorldServer.<init>(WorldServer.java:118)
+	at net.minecraft.world.WorldServerMulti.<init>(WorldServerMulti.java:18)
+	at net.minecraftforge.common.DimensionManager.initDimension(DimensionManager.java:263)
+	at net.minecraft.server.MinecraftServer.func_71218_a(MinecraftServer.java:832)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getWorldForDimensionServer(WorldUtil.java:364)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getProviderForDimensionServer(WorldUtil.java:377)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getPossibleDimensionsForSpaceshipTier(WorldUtil.java:235)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getArrayOfPossibleDimensions(WorldUtil.java:410)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.toCelestialSelection(WorldUtil.java:1428)
+	at galaxyspace.core.prefab.entities.EntityTier6Rocket.onReachAtmosphere(EntityTier6Rocket.java:556)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase.func_70071_h_(EntitySpaceshipBase.java:251)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket.func_70071_h_(EntityAutoRocket.java:407)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket.func_70071_h_(EntityTieredRocket.java:188)
+	at galaxyspace.core.prefab.entities.EntityTier6Rocket.func_70071_h_(EntityTier6Rocket.java:282)
+	at net.minecraft.world.World.func_72866_a(World.java:1996)
+	at net.minecraft.world.WorldServer.func_72866_a(WorldServer.java:832)
+	at net.minecraft.world.World.func_72870_g(World.java:1958)
+	at net.minecraft.world.World.func_72939_s(World.java:1762)
+	at net.minecraft.world.WorldServer.func_72939_s(WorldServer.java:613)
+	at net.minecraft.server.MinecraftServer.func_71190_q(MinecraftServer.java:767)
+	at net.minecraft.server.MinecraftServer.func_71217_p(MinecraftServer.java:668)
+	at net.minecraft.server.integrated.IntegratedServer.func_71217_p(IntegratedServer.java:185)
+	at net.minecraft.server.MinecraftServer.run(MinecraftServer.java:526)
+	at java.lang.Thread.run(Thread.java:750)
+
+No Mixin Metadata is found in the Stacktrace.
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at starmaker.dimension.WorldProviderBody.genSettings(WorldProviderBody.java:282)
+	at asmodeuscore.core.astronomy.dimension.world.worldengine.WE_ChunkProviderSpace.<init>(WE_ChunkProviderSpace.java:86)
+	at asmodeuscore.core.astronomy.dimension.world.worldengine.WE_WorldProviderSpace.func_186060_c(WE_WorldProviderSpace.java:95)
+	at net.minecraft.world.WorldServer.func_72970_h(WorldServer.java:848)
+	at net.minecraft.world.WorldServer.<init>(WorldServer.java:118)
+	at net.minecraft.world.WorldServerMulti.<init>(WorldServerMulti.java:18)
+	at net.minecraftforge.common.DimensionManager.initDimension(DimensionManager.java:263)
+	at net.minecraft.server.MinecraftServer.func_71218_a(MinecraftServer.java:832)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getWorldForDimensionServer(WorldUtil.java:364)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getProviderForDimensionServer(WorldUtil.java:377)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getPossibleDimensionsForSpaceshipTier(WorldUtil.java:235)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.getArrayOfPossibleDimensions(WorldUtil.java:410)
+	at micdoodle8.mods.galacticraft.core.util.WorldUtil.toCelestialSelection(WorldUtil.java:1428)
+	at galaxyspace.core.prefab.entities.EntityTier6Rocket.onReachAtmosphere(EntityTier6Rocket.java:556)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase.func_70071_h_(EntitySpaceshipBase.java:251)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket.func_70071_h_(EntityAutoRocket.java:407)
+	at micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket.func_70071_h_(EntityTieredRocket.java:188)
+	at galaxyspace.core.prefab.entities.EntityTier6Rocket.func_70071_h_(EntityTier6Rocket.java:282)
+	at net.minecraft.world.World.func_72866_a(World.java:1996)
+	at net.minecraft.world.WorldServer.func_72866_a(WorldServer.java:832)
+	at net.minecraft.world.World.func_72870_g(World.java:1958)
+
+-- Entity being ticked --
+Details:
+	Entity Type: galacticraftcore:rocket_tier_6 (galaxyspace.core.prefab.entities.EntityTier6Rocket)
+	Entity ID: 748
+	Entity Name: Tier 6 Rocket
+	Entity's Exact location: -107.50, 1200.65, 262.50
+	Entity's Block location: World: (-108,1200,262), Chunk: (at 4,75,6 in -7,16; contains blocks -112,0,256 to -97,255,271), Region: (-1,0; contains chunks -32,0 to -1,31, blocks -512,0,0 to -1,255,511)
+	Entity's Momentum: -0.00, 3.50, -0.00
+	Entity's Passengers: []
+	Entity's Vehicle: ~~ERROR~~ NullPointerException: null
+Stacktrace:
+	at net.minecraft.world.World.func_72939_s(World.java:1762)
+	at net.minecraft.world.WorldServer.func_72939_s(WorldServer.java:613)
+
+-- Affected level --
+Details:
+	Level name: New World
+	All players: 1 total; [GCEntityPlayerMP['Daniel'/498, l='New World', x=-107.50, y=1202.65, z=262.50]]
+	Chunk stats: ServerChunkCache: 441 Drop: 0
+	Level seed: -7784672358423678500
+	Level generator: ID 00 - default, ver 1. Features enabled: true
+	Level generator options: 
+	Level spawn location: World: (-112,64,256), Chunk: (at 0,4,0 in -7,16; contains blocks -112,0,256 to -97,255,271), Region: (-1,0; contains chunks -32,0 to -1,31, blocks -512,0,0 to -1,255,511)
+	Level time: 18236 game time, 18236 day time
+	Level dimension: 0
+	Level storage version: 0x04ABD - Anvil
+	Level weather: Rain time: 31268 (now: false), thunder time: 121012 (now: false)
+	Level game mode: Game mode: creative (ID 1). Hardcore: false. Cheats: true
+Stacktrace:
+	at net.minecraft.server.MinecraftServer.func_71190_q(MinecraftServer.java:767)
+	at net.minecraft.server.MinecraftServer.func_71217_p(MinecraftServer.java:668)
+	at net.minecraft.server.integrated.IntegratedServer.func_71217_p(IntegratedServer.java:185)
+	at net.minecraft.server.MinecraftServer.run(MinecraftServer.java:526)
+	at java.lang.Thread.run(Thread.java:750)
+
+-- System Details --
+Details:
+	Minecraft Version: 1.12.2
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 1.8.0_504, Temurin
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Temurin
+	Memory: 847418272 bytes (808 MB) / 2264924160 bytes (2160 MB) up to 6442450944 bytes (6144 MB)
+	JVM Flags: 9 total; -Xms2G -Xmx6G -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=16M -XX:InitiatingHeapOccupancyPercent=20 -XX:G1ReservePercent=20 -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC
+	IntCache: cache: 0, tcache: 0, allocated: 1, tallocated: 14
+	FML: MCP 9.42 Powered by Forge 14.23.5.2859 21 mods loaded, 21 mods active
+	States: 'U' = Unloaded 'L' = Loaded 'C' = Constructed 'H' = Pre-initialized 'I' = Initialized 'J' = Post-initialized 'A' = Available 'D' = Disabled 'E' = Errored
+
+	| State  | ID                  | Version      | Source                            | Signature                                |
+	|:------ |:------------------- |:------------ |:--------------------------------- |:---------------------------------------- |
+	| LCHIJA | minecraft           | 1.12.2       | minecraft.jar                     | None                                     |
+	| LCHIJA | mcp                 | 9.42         | minecraft.jar                     | None                                     |
+	| LCHIJA | FML                 | 8.0.99.99    | forge-1.12.2-14.23.5.2859.jar     | e3c3d50c7c986df74c645c0ac54639741c90a557 |
+	| LCHIJA | forge               | 14.23.5.2859 | forge-1.12.2-14.23.5.2859.jar     | e3c3d50c7c986df74c645c0ac54639741c90a557 |
+	| LCHIJA | micdoodlecore       | 4.0.7        | minecraft.jar                     | None                                     |
+	| LCHIJA | mixinbooter         | 10.7         | minecraft.jar                     | None                                     |
+	| LCHIJA | foamfixcore         | 7.7.4        | minecraft.jar                     | None                                     |
+	| LCHIJA | galacticraftcore    | 4.0.7        | Galacticraft-1.12.2-4.0.7.jar     | None                                     |
+	| LCHIJA | galacticraftplanets | 4.0.7        | Galacticraft-1.12.2-4.0.7.jar     | None                                     |
+	| LCHIJA | asmodeuscore        | 1.0.5        | AsmodeusCore-1.12.2-1.0.5.zip     | None                                     |
+	| LCHIJA | crafttweaker        | 4.1.20       | CraftTweaker2-1.12-4.1.20.718.zip | None                                     |
+	| LCHIJA | ctgui               | 1.0.0        | CraftTweaker2-1.12-4.1.20.718.zip | None                                     |
+	| LCHIJA | crafttweakerjei     | 2.0.3        | CraftTweaker2-1.12-4.1.20.718.zip | None                                     |
+	| LCHIJA | foamfix             | @VERSION@    | foamfix-0.10.15-1.12.2.zip        | None                                     |
+	| LCHIJA | galaxyspace         | 2.2.0        | GalaxySpace-1.12.2-2.2.0.jar      | None                                     |
+	| LCHIJA | hbm                 | hbm-1.8.4a-G | hbm-1.8.4a-G.jar                  | None                                     |
+	| LCHIJA | hbmgccompanion      | 0.1.0        | hbmgccompanion-0.1.0.jar          | None                                     |
+	| LCHIJA | exoplanets          | 0.1.4        | Interstellar-Exoplanets-0.1.4.zip | 3a39a2b4e84bec377849d48f372382b39f883e16 |
+	| LCHIJA | roxs_42bb           | 1.0.0        | ROXS_42B_Blocks_V1.zip            | None                                     |
+	| LCHIJA | starmaker           | 1.0.5        | StarMaker-1.12.2-1.0.5.zip        | None                                     |
+	| LCHIJA | ucdependencias      | 2.3.2        | ucdependencias-1.12.2-2.3.2.zip   | None                                     |
+
+	Loaded coremods (and transformers): 
+MicdoodlePlugin (Galacticraft-1.12.2-4.0.7.jar)
+  micdoodle8.mods.miccore.MicdoodleTransformer
+MixinBooter (!mixinbooter-10.7.jar)
+  
+Do not report to Forge! (If you haven't disabled the FoamFix coremod, try disabling it in the config! Note that this bit of text will still appear.) (foamfix-0.10.15-1.12.2.zip)
+  pl.asie.foamfix.coremod.FoamFixTransformer
+AssetPlugin (StarMaker-1.12.2-1.0.5.zip)
+  starmaker.utils.asm.Transformer
+	GL info: ~~ERROR~~ RuntimeException: No OpenGL context found in the current thread.
+	Profiler Position: N/A (disabled)
+	Player Count: 1 / 8; [GCEntityPlayerMP['Daniel'/498, l='New World', x=-107.50, y=1202.65, z=262.50]]
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'fml,forge'

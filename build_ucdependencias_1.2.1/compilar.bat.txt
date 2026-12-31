@@ -1,0 +1,41 @@
+@echo off
+rem Compila ucdependencias 1.2.1 com JDK8 do PC. So compila e empacota nesta pasta;
+rem NAO instala em mods (instalacao e feita depois de conferir o zip).
+set "JDK=C:\Program Files\Eclipse Adoptium\jdk-8.0.504.1-hotspot\bin"
+cd /d "%~dp0"
+del /q compilar.log 2>nul
+del /q ucdependencias-1.12.2-1.2.1.zip 2>nul
+echo === java === >> compilar.log
+"%JDK%\java.exe" -version >> compilar.log 2>&1
+echo === extraindo fonte === >> compilar.log
+if exist trabalho rmdir /s /q trabalho
+mkdir trabalho
+cd trabalho
+"%JDK%\jar.exe" xf ..\fonte-ucdependencias-1.2.1.zip >> ..\compilar.log 2>&1
+if errorlevel 1 goto erro
+mkdir build\stubs
+mkdir build\classes
+echo === compilando stubs === >> ..\compilar.log
+dir /s /b stubs\*.java > stubs.txt
+"%JDK%\javac.exe" -encoding UTF-8 -d build\stubs @stubs.txt >> ..\compilar.log 2>&1
+if errorlevel 1 goto erro
+echo === compilando src ucdependencias === >> ..\compilar.log
+"%JDK%\javac.exe" -encoding UTF-8 -cp build\stubs -d build\classes src\uc\dependencias\*.java >> ..\compilar.log 2>&1
+if errorlevel 1 goto erro
+echo === copiando mcmod.info e assets === >> ..\compilar.log
+copy /y mcmod.info build\classes\mcmod.info >> ..\compilar.log 2>&1
+xcopy /e /i /y assets build\classes\assets >> ..\compilar.log 2>&1
+if errorlevel 1 goto erro
+echo === empacotando zip (sem stubs) === >> ..\compilar.log
+"%JDK%\jar.exe" cf ..\ucdependencias-1.12.2-1.2.1.zip -C build\classes . >> ..\compilar.log 2>&1
+if errorlevel 1 goto erro
+echo === conteudo do zip === >> ..\compilar.log
+"%JDK%\jar.exe" tf ..\ucdependencias-1.12.2-1.2.1.zip >> ..\compilar.log 2>&1
+echo COMPILOU_OK >> ..\compilar.log
+echo Compilou OK. Veja compilar.log
+goto fim
+:erro
+echo COMPILOU_ERRO errorlevel=%ERRORLEVEL% >> ..\compilar.log
+echo ERRO na compilacao. Veja compilar.log
+:fim
+pause

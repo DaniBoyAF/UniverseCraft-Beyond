@@ -1,0 +1,27 @@
+tile.ucdependencias.rocket_engine.name=Rocket Engine (placeable)
+tile.ucdependencias.rocket_booster.name=Rocket Booster (placeable)
+tile.ucdependencias.heavy_rocket_engine.name=Heavy Rocket Engine (placeable)
+itemGroup.universecraft=UniverseCraft
+tile.ucdependencias.blindagem_madeira.name=Reinforced Wood Armor
+tile.ucdependencias.blindagem_ferro.name=Iron Armor
+tile.ucdependencias.blindagem_aluminio.name=Aluminum Armor
+tile.ucdependencias.blindagem_aco.name=Steel Armor
+tile.ucdependencias.blindagem_titanio.name=Titanium Armor
+tile.ucdependencias.blindagem_desh.name=Desh Armor
+tile.ucdependencias.blindagem_chumbo.name=Lead Radiation Armor
+tile.ucdependencias.blindagem_termica.name=Thermal Armor
+tile.ucdependencias.blindagem_suprema.name=Supreme Armor
+tile.ucdependencias.bomba_nuclear.name=Nuclear Bomb
+tooltip.ucdependencias.bomba_nuclear.1=Radius: 10 blocks (fire + HBM radiation pulse)
+tooltip.ucdependencias.bomba_nuclear.2=Empty hand/redstone arms (5s); Shift+click disarms
+tooltip.ucdependencias.bomba_nuclear.3=HBM lead/concrete holds rim and reduces RAD
+
+tile.ucdependencias.bomba_antimateria.name=Antimatter Bomb
+tooltip.ucdependencias.bomba_antimateria.1=Radius: 15 blocks (clean crater + HBM radiation pulse)
+tooltip.ucdependencias.bomba_antimateria.2=Empty hand/redstone arms (6s); Shift+click disarms
+tooltip.ucdependencias.bomba_antimateria.3=HBM lead/concrete holds rim and reduces RAD
+
+tile.ucdependencias.leviata.name=Leviathan
+tooltip.ucdependencias.leviata.1=30 Gigatons — radius: 4,217 blocks (Tsar 50 MT base)
+tooltip.ucdependencias.leviata.2=Empty hand/redstone arms (10s); Shift+click disarms
+tooltip.ucdependencias.leviata.3=Persistent on-demand chunk excavation

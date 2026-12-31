@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ucdependencias:rocket_booster"
+    }
+  ],
+  "result": {
+    "item": "galacticraftcore:engine",
+    "data": 1
+  }
+}
