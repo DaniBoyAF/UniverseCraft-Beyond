@@ -629,12 +629,14 @@ public class EntityNave extends Entity {
             int[] r = girar(b.dx, b.dz, passos);
             BlockPos destino = new BlockPos(ox + r[0], oyLivre + b.dy, oz + r[1]);
             int meta = b.meta;
-            if (ehMotor(b) && passos != 0) {
-                EnumFacing f = EnumFacing.func_82600_a(meta);
-                for (int i = 0; i < passos; i++) {
-                if (f != EnumFacing.UP && f != EnumFacing.DOWN) f = f.func_176746_e();
-               }
-            BlocoNave copia = new BlocoNave();
+           if (ehMotor(b) && passos != 0) {
+             EnumFacing f = EnumFacing.func_82600_a(meta);
+             for (int i = 0; i < passos; i++) {
+           if (f != EnumFacing.UP && f != EnumFacing.DOWN) f = f.func_176746_e();
+           }
+            meta = f.func_176745_a();
+           }
+           BlocoNave copia = new BlocoNave();
             copia.id = b.id; copia.meta = meta; copia.te = b.te;
             if (NaveUtil.colocar(field_70170_p, destino, copia)) recolocados++;
             else falhas++;
