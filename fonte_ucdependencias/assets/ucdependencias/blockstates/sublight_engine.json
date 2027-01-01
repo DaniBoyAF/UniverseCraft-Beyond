@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ucdependencias:sublight_engine"
+    },
+    "facing=south": {
+      "model": "ucdependencias:sublight_engine",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ucdependencias:sublight_engine",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ucdependencias:sublight_engine",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ucdependencias:sublight_engine",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ucdependencias:sublight_engine",
+      "x": 90
+    }
+  }
+}

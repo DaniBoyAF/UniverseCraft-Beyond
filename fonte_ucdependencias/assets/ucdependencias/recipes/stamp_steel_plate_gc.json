@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:stamp_steel_flat"
+    },
+    {
+      "item": "galacticraftcore:basic_item",
+      "data": 9
+    }
+  ],
+  "result": {
+    "item": "hbm:stamp_steel_plate"
+  }
+}

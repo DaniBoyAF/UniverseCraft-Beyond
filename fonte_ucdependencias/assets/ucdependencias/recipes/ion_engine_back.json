@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ucdependencias:ion_engine"
+    }
+  ],
+  "result": {
+    "item": "galaxyspace:rocket_modules",
+    "data": 4
+  }
+}

@@ -36,11 +36,11 @@ public class ClientModels {
                         .newInstance("ucdependencias:" + DependenciasMod.BLINDAGENS[i], "inventory");
                 setModel.invoke(null, DependenciasMod.itensBlindagem[i], Integer.valueOf(0), loc);
             }
-            String[] bombas = {"bomba_nuclear", "bomba_antimateria", "leviata"};
+            String[] bombas = {"sundial", "leviata", "behemoth"};
             Item[] itensBombas = {
-                DependenciasMod.itemBombaNuclear,
-                DependenciasMod.itemBombaAntimateria,
-                DependenciasMod.itemLeviata
+                DependenciasMod.itemSundial,
+                DependenciasMod.itemLeviata,
+                DependenciasMod.itemBehemoth
             };
             for (int i = 0; i < bombas.length; i++) {
                 Object loc = mrl.getConstructor(String.class, String.class)

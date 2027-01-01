@@ -62,12 +62,12 @@ public class DependenciasMod {
     static Item itemRocketEngine;
     static Item itemRocketBooster;
     static Item itemHeavyRocketEngine;
-    static BlockBombaHbm bombaNuclear;
-    static BlockBombaHbm bombaAntimateria;
+    static BlockBombaHbm sundial;
     static BlockBombaHbm leviata;
-    static Item itemBombaNuclear;
-    static Item itemBombaAntimateria;
+    static Item itemSundial;
     static Item itemLeviata;
+    static BlockBombaHbm behemoth;
+    static Item itemBehemoth;
     static final String[] BLINDAGENS = {"blindagem_madeira","blindagem_ferro","blindagem_aluminio","blindagem_aco","blindagem_titanio","blindagem_desh","blindagem_chumbo","blindagem_termica","blindagem_suprema"};
     static final float[] BLIND_DUREZA = {2F,5F,6F,10F,15F,20F,12F,14F,30F};
     static final float[] BLIND_RESIST = {5F,15F,20F,40F,80F,150F,60F,70F,600F};
@@ -84,9 +84,9 @@ public class DependenciasMod {
             Class<?> gameRegistry = Class.forName("net.minecraftforge.fml.common.registry.GameRegistry");
             Method regTE = gameRegistry.getMethod("registerTileEntity",
                     Class.class, String.class);
-            regTE.invoke(null, TileEntityBombaHbm.Nuclear.class, "ucdependencias:bomba_nuclear");
-            regTE.invoke(null, TileEntityBombaHbm.Antimateria.class, "ucdependencias:bomba_antimateria");
-            regTE.invoke(null, TileEntityBombaHbm.Gigaton30.class, "ucdependencias:leviata");
+            regTE.invoke(null, TileEntityBombaHbm.Sundial.class, "ucdependencias:sundial");
+            regTE.invoke(null, TileEntityBombaHbm.Leviata.class, "ucdependencias:leviata");
+            regTE.invoke(null, TileEntityBombaHbm.Behemoth.class, "ucdependencias:behemoth");
             log("tile entities das bombas registradas.");
         } catch (Throwable t) {
             log("ERRO ao registrar tile entities das bombas: " + t);
@@ -108,11 +108,11 @@ public class DependenciasMod {
             blindagens[i] = new BlockBlindagem(BLINDAGENS[i], BLIND_DUREZA[i], BLIND_RESIST[i]);
             event.getRegistry().register(blindagens[i]);
         }
-        bombaNuclear = new BlockBombaHbm("bomba_nuclear", BlockBombaHbm.NUCLEAR, 8.0F, 40.0F);
-        bombaAntimateria = new BlockBombaHbm("bomba_antimateria", BlockBombaHbm.ANTIMATERIA, 14.0F, 120.0F);
-        leviata = new BlockBombaHbm("leviata", BlockBombaHbm.GIGATON_30, 20.0F, 300.0F);
-        event.getRegistry().register(bombaNuclear);
-        event.getRegistry().register(bombaAntimateria);
+        sundial = new BlockBombaHbm("sundial", BlockBombaHbm.SUNDIAL, 16.0F, 200.0F);
+        leviata = new BlockBombaHbm("leviata", BlockBombaHbm.LEVIATA, 20.0F, 300.0F);
+        behemoth = new BlockBombaHbm("behemoth",BlockBombaHbm.BEHEMOTH, 30.0F, 600.0F);
+        event.getRegistry().register(behemoth);
+        event.getRegistry().register(sundial);
         event.getRegistry().register(leviata);
         log("9 blocos de blindagem registrados na aba UniverseCraft.");
         log("blocos de motor registrados: ucdependencias:rocket_engine, "
@@ -139,18 +139,18 @@ public class DependenciasMod {
             itensBlindagem[i].func_77637_a(TAB);
             event.getRegistry().register(itensBlindagem[i]);
         }
-        itemBombaNuclear = new ItemBlock(bombaNuclear);
-        itemBombaNuclear.setRegistryName("ucdependencias:bomba_nuclear");
-        itemBombaNuclear.func_77637_a(TAB);
-        event.getRegistry().register(itemBombaNuclear);
-        itemBombaAntimateria = new ItemBlock(bombaAntimateria);
-        itemBombaAntimateria.setRegistryName("ucdependencias:bomba_antimateria");
-        itemBombaAntimateria.func_77637_a(TAB);
-        event.getRegistry().register(itemBombaAntimateria);
+        itemSundial = new ItemBlock(sundial);
+        itemSundial.setRegistryName("ucdependencias:sundial");
+        itemSundial.func_77637_a(TAB);
+        event.getRegistry().register(itemSundial);
         itemLeviata = new ItemBlock(leviata);
         itemLeviata.setRegistryName("ucdependencias:leviata");
         itemLeviata.func_77637_a(TAB);
         event.getRegistry().register(itemLeviata);
+        itemBehemoth = new ItemBlock(behemoth);
+        itemBehemoth.setRegistryName("ucdependencias:behemoth");
+        itemBehemoth.func_77637_a(TAB);
+        event.getRegistry().register(itemBehemoth);
         log("itens dos blocos de motor e blindagens registrados.");
     }
 
@@ -182,7 +182,7 @@ public class DependenciasMod {
             "galacticraftcore:heavy_plating", "galacticraftcore:basic_item", "galacticraftcore:engine",
             "galacticraftplanets:item_basic_mars", "galacticraftplanets:item_basic_asteroids",
             "ucdependencias:rocket_engine", "ucdependencias:rocket_booster", "ucdependencias:heavy_rocket_engine",
-            "ucdependencias:bomba_nuclear", "ucdependencias:bomba_antimateria", "ucdependencias:leviata"
+            "ucdependencias:sundial", "ucdependencias:leviata","ucdependencias:behemoth"
         };
         for (int i = 0; i < conferir.length; i++) {
             log("item " + conferir[i] + " -> " + (item(conferir[i]) != null ? "OK" : "NAO ENCONTRADO"));

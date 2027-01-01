@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ucdependencias:tier5_orion_engine"
+    },
+    "facing=south": {
+      "model": "ucdependencias:tier5_orion_engine",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ucdependencias:tier5_orion_engine",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ucdependencias:tier5_orion_engine",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ucdependencias:tier5_orion_engine",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ucdependencias:tier5_orion_engine",
+      "x": 90
+    }
+  }
+}

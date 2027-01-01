@@ -11,15 +11,14 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 /**
- * Bombas explosivas do addon integradas ao HBM (itens confirmados no log
- * e radiacao aplicada via SpaceRadiation -> ContaminationUtil do HBM).
- * Mao vazia arma; shift+clique desarma; sinal de redstone tambem arma.
+ * Bombas termonucleares do addon (Sundial 10 Gt e Leviata 30 Gt).
+ * Mao vazia arma; Shift+clique desarma; sinal de redstone tambem arma.
  */
 public class BlockBombaHbm extends Block {
 
-    public static final int NUCLEAR = 0;
-    public static final int ANTIMATERIA = 1;
-    public static final int GIGATON_30 = 2; // Leviata
+    public static final int SUNDIAL = 0; // 10 Gigatons
+    public static final int LEVIATA = 1; // 30 Gigatons
+    public static final int BEHEMOTH = 2; // 400 Teratons
 
     private final int tipo;
 
@@ -44,13 +43,13 @@ public class BlockBombaHbm extends Block {
 
     @Override
     public TileEntity createTileEntity(World world, IBlockState state) {
-        if (tipo == NUCLEAR) {
-            return new TileEntityBombaHbm.Nuclear();
-        }
-        if (tipo == ANTIMATERIA) {
-            return new TileEntityBombaHbm.Antimateria();
-        }
-        return new TileEntityBombaHbm.Gigaton30();
+    if (tipo == SUNDIAL) {
+        return new TileEntityBombaHbm.Sundial();
+    }
+    if (tipo == LEVIATA) {
+        return new TileEntityBombaHbm.Leviata();
+    }
+    return new TileEntityBombaHbm.Behemoth();
     }
 
     @Override
@@ -66,7 +65,7 @@ public class BlockBombaHbm extends Block {
         }
         TileEntityBombaHbm bomba = (TileEntityBombaHbm) te;
 
-        if (player.func_70093_af()) { // shift+clique: desarma se estiver armada
+        if (player.func_70093_af()) { // Shift+clique: desarma se estiver armada
             if (!bomba.estaArmada()) {
                 return false;
             }

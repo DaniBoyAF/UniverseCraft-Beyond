@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ucdependencias:rocket_engine"
+    },
+    "facing=south": {
+      "model": "ucdependencias:rocket_engine",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ucdependencias:rocket_engine",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ucdependencias:rocket_engine",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ucdependencias:rocket_engine",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ucdependencias:rocket_engine",
+      "x": 90
+    }
+  }
+}

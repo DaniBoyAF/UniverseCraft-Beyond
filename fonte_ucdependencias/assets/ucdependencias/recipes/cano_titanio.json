@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "PPP",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "ucdependencias:blindagem_titanio"
+    },
+    "P": {
+      "item": "galacticraftcore:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ucdependencias:cano_titanio"
+  }
+}

@@ -29,11 +29,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 /**
- * Leviata (30 Gigatons) baseada na Tsar Bomba do HBM:
- *   raio = RAIO_TSAR_BASE * cbrt(30000 / POTENCIA_TSAR_MT)
- *   Padrao (500 * cbrt(600)) = 4217 blocos.
+ * Gerenciador termonuclear persistente para Sundial (10 Gt) e Leviata (30 Gt).
+ * Base Tsar Bomba HBM: raio = RAIO_TSAR_BASE * cbrt(potencia / POTENCIA_TSAR_MT)
+ *   Sundial (10.000 MT): 500 * cbrt(200) = 2924 blocos
+ *   Leviata (30.000 MT): 500 * cbrt(600) = 4217 blocos
  *
- * Para nao travar Java 8 / 6 GB RAM com ~218 mil chunks:
+ * Para nao travar Java 8 / 6 GB RAM:
  * - Escava imediatamente apenas os chunks ja carregados ao redor.
  * - Salva a cratera em disco (pasta do mundo) e limpa os demais
  *   chunks sob demanda via ChunkEvent.Load + fila no ServerTickEvent.
@@ -44,17 +45,27 @@ public class BombaGigatonManager {
 
     // Ajuste aqui se o raio real da Tsar no seu hbm.cfg (03_nukes) for diferente.
     public static final int RAIO_TSAR_BASE = 500;
-    public static final double POTENCIA_TSAR_MT = 50.0D;     // 50 MT testada (use 100.0D para projeto)
-    public static final double POTENCIA_ALVO_MT = 30000.0D;  // 30 gigatons
+    public static final double POTENCIA_TSAR_MT = 50.0D;       // 50 MT testada (use 100.0D para projeto)
+    public static final double POTENCIA_SUNDIAL_MT = 10000.0D; // 10 gigatons (Sundial)
+    public static final double POTENCIA_LEVIATA_MT = 30000.0D; // 30 gigatons (Leviata)
+    public static final double POTENCIA_BEHEMOTH_MT = 400000000.0D; // 400 Teratons
 
-    public static final int RAIO_GIGATON_30 =
-            (int) Math.round(RAIO_TSAR_BASE * Math.cbrt(POTENCIA_ALVO_MT / POTENCIA_TSAR_MT));
+    public static final int RAIO_SUNDIAL =
+            (int) Math.round(RAIO_TSAR_BASE * Math.cbrt(POTENCIA_SUNDIAL_MT / POTENCIA_TSAR_MT)); // 2924
+    public static final int RAIO_LEVIATA =
+            (int) Math.round(RAIO_TSAR_BASE * Math.cbrt(POTENCIA_LEVIATA_MT / POTENCIA_TSAR_MT)); // 4217
+    public static final int RAIO_BEHEMOTH =
+        (int) Math.round(RAIO_TSAR_BASE * Math.cbrt(POTENCIA_BEHEMOTH_MT / POTENCIA_TSAR_MT)); // 100000
 
     private static final int REMOVIDOS_POR_TICK = 4500;
     private static final int CHECAGENS_POR_TICK = 40000;
 
     private static final Map<String, EstadoMundo> ESTADOS = new HashMap<String, EstadoMundo>();
     private static final Deque<TarefaChunk> FILA = new ArrayDeque<TarefaChunk>();
+
+    private static Method metodoSetBlock;
+    private static int argsSetBlock = 0;
+    private static boolean buscouSetBlock = false;
 
     private static class Cratera {
         final int id;
@@ -78,8 +89,8 @@ public class BombaGigatonManager {
             int minZ = cz << 4, maxZ = minZ + 15;
             int nearX = Math.max(minX, Math.min(ox, maxX));
             int nearZ = Math.max(minZ, Math.min(oz, maxZ));
-            long dx = nearX - ox;
-            long dz = nearZ - oz;
+            long dx = (long) nearX - (long) ox;
+            long dz = (long) nearZ - (long) oz;
             return dx * dx + dz * dz <= r2;
         }
     }
@@ -191,17 +202,14 @@ public class BombaGigatonManager {
         }
     }
 
-    public static void iniciar(World w, BlockPos origem) {
-        iniciar(w, origem, RAIO_GIGATON_30);
-    }
-
-    public static void iniciar(World w, BlockPos origem, int raio) {
+    public static void iniciar(World w, BlockPos origem, int raio, String nomeBomba,
+            double radBase, double forcaEmpuxo, float forcaExplosao) {
         if (w == null || w.field_72995_K) {
             return;
         }
         IBlockState ar = estadoAr();
         if (ar != null) {
-            w.func_175656_a(origem, ar, 3);
+            colocarBloco(w, origem, ar, 3);
         }
 
         int ox = origem.func_177958_n();
@@ -216,14 +224,14 @@ public class BombaGigatonManager {
                     Entity.class, double.class, double.class, double.class,
                     float.class, boolean.class, boolean.class);
             newExp.invoke(w, null, Double.valueOf(cx), Double.valueOf(cy), Double.valueOf(cz),
-                    Float.valueOf(24.0F), Boolean.TRUE, Boolean.TRUE);
+                    Float.valueOf(forcaExplosao), Boolean.TRUE, Boolean.TRUE);
         } catch (Throwable t) {
-            System.out.println("[UC-DEPENDENCIAS] ERRO explosao inicial Leviata: " + t);
+            System.out.println("[UC-DEPENDENCIAS] ERRO explosao inicial " + nomeBomba + ": " + t);
         }
 
         double raioRad = raio * 2.0D;
-        empurrarEntidades(w, cx, cy, cz, raio, 6.0D);
-        aplicarRadiacao(w, cx, cy, cz, raioRad, 2000.0D);
+        empurrarEntidades(w, cx, cy, cz, raio, forcaEmpuxo);
+        aplicarRadiacao(w, cx, cy, cz, raioRad, radBase, nomeBomba);
         colunaParticulas(w, cx, cy, cz);
 
         EstadoMundo estado = estadoDoMundo(w);
@@ -247,9 +255,10 @@ public class BombaGigatonManager {
             }
         }
 
-        avisoGlobal(w, "DETONACAO LEVIAT\u00c3 (30 GIGATONS) iniciada em " + ox + ", " + oy + ", " + oz
+        avisoGlobal(w, "DETONACAO " + nomeBomba.toUpperCase() + " iniciada em "
+                + ox + ", " + oy + ", " + oz
                 + " (base Tsar " + RAIO_TSAR_BASE + " -> raio " + raio + " blocos, cratera persistente sob demanda)!");
-        System.out.println("[UC-DEPENDENCIAS] leviata detonada em "
+        System.out.println("[UC-DEPENDENCIAS] " + nomeBomba + " detonada em "
                 + ox + "," + oy + "," + oz + " dim=" + dim + " raio=" + raio);
     }
 
@@ -349,8 +358,8 @@ public class BombaGigatonManager {
                 }
                 int wx = baseX + t.lx;
                 int wz = baseZ + t.lz;
-                long dx = wx - t.cratera.ox;
-                long dz = wz - t.cratera.oz;
+                long dx = (long) wx - (long) t.cratera.ox;
+                long dz = (long) wz - (long) t.cratera.oz;
                 long xz2 = dx * dx + dz * dz;
                 if (xz2 > t.cratera.r2) {
                     t.lz++;
@@ -370,7 +379,7 @@ public class BombaGigatonManager {
                     if (!t.world.func_175623_d(p)) {
                         String id = nomeBloco(t.world, p);
                         if (id.length() > 0 && !id.equals("minecraft:bedrock")) {
-                            t.world.func_175656_a(p, t.ar, 2);
+                            colocarBloco(t.world, p, t.ar, 2);
                             removidos++;
                         }
                     }
@@ -388,6 +397,41 @@ public class BombaGigatonManager {
                 it.remove();
             }
         }
+    }
+
+    private static void colocarBloco(World w, BlockPos pos, IBlockState state, int flags) {
+        if (w == null || pos == null || state == null) {
+            return;
+        }
+        if (!buscouSetBlock) {
+            buscouSetBlock = true;
+            String[] nomes3 = { "func_180501_a", "setBlockState" };
+            for (int i = 0; i < nomes3.length && metodoSetBlock == null; i++) {
+                try {
+                    metodoSetBlock = World.class.getMethod(nomes3[i], BlockPos.class, IBlockState.class, int.class);
+                    argsSetBlock = 3;
+                } catch (Throwable t) {}
+            }
+            if (metodoSetBlock == null) {
+                String[] nomes2 = { "func_175656_a", "setBlockState" };
+                for (int i = 0; i < nomes2.length && metodoSetBlock == null; i++) {
+                    try {
+                        metodoSetBlock = World.class.getMethod(nomes2[i], BlockPos.class, IBlockState.class);
+                        argsSetBlock = 2;
+                    } catch (Throwable t) {}
+                }
+            }
+        }
+        if (metodoSetBlock == null) {
+            return;
+        }
+        try {
+            if (argsSetBlock == 3) {
+                metodoSetBlock.invoke(w, pos, state, Integer.valueOf(flags));
+            } else {
+                metodoSetBlock.invoke(w, pos, state);
+            }
+        } catch (Throwable t) {}
     }
 
     private static void enfileirar(EstadoMundo estado, World w, Cratera c, int cx, int cz, IBlockState ar) {
@@ -542,7 +586,8 @@ public class BombaGigatonManager {
         } catch (Throwable t) {}
     }
 
-    private static void aplicarRadiacao(World w, double cx, double cy, double cz, double raio, double radBase) {
+    private static void aplicarRadiacao(World w, double cx, double cy, double cz,
+            double raio, double radBase, String nomeBomba) {
         try {
             for (int i = 0; i < w.field_73010_i.size(); i++) {
                 EntityPlayer jogador = w.field_73010_i.get(i);
@@ -562,7 +607,7 @@ public class BombaGigatonManager {
                 double rad = radBase * fator * (1.0D - redLocal);
                 if (rad > 0.5D) {
                     SpaceRadiation.aplicar(jogador, (float) rad);
-                    EntityNave.mensagem(jogador, "Pulso da Leviat\u00e3! Dose: ~"
+                    EntityNave.mensagem(jogador, "Pulso de " + nomeBomba + "! Dose: ~"
                             + (int) Math.round(rad) + " RAD HBM (chumbo/concreto HBM reduz).");
                 }
             }
@@ -572,7 +617,8 @@ public class BombaGigatonManager {
     private static void colunaParticulas(World w, double cx, double cy, double cz) {
         try {
             Class<?> ept = Class.forName("net.minecraft.util.EnumParticleTypes");
-            Object fumaca = Enum.valueOf((Class<Enum>) ept, "EXPLOSION_HUGE");
+            Object explosao = Enum.valueOf((Class<Enum>) ept, "EXPLOSION_HUGE");
+            Object chama = Enum.valueOf((Class<Enum>) ept, "FLAME");
             Object nuvem = Enum.valueOf((Class<Enum>) ept, "SMOKE_LARGE");
             Method spawn = null;
             for (Method m : w.getClass().getMethods()) {
@@ -585,10 +631,15 @@ public class BombaGigatonManager {
                 return;
             }
             for (int h = 0; h <= 90; h += 15) {
-                spawn.invoke(w, fumaca,
-                        Double.valueOf(cx), Double.valueOf(Math.min(250.0D, cy + h)), Double.valueOf(cz),
+                double py = Math.min(250.0D, cy + h);
+                spawn.invoke(w, explosao,
+                        Double.valueOf(cx), Double.valueOf(py), Double.valueOf(cz),
                         Integer.valueOf(4), Double.valueOf(10.0D), Double.valueOf(3.0D), Double.valueOf(10.0D),
                         Double.valueOf(0.05D), new int[0]);
+                spawn.invoke(w, chama,
+                        Double.valueOf(cx), Double.valueOf(py), Double.valueOf(cz),
+                        Integer.valueOf(18), Double.valueOf(8.0D), Double.valueOf(4.0D), Double.valueOf(8.0D),
+                        Double.valueOf(0.08D), new int[0]);
             }
             spawn.invoke(w, nuvem,
                     Double.valueOf(cx), Double.valueOf(Math.min(250.0D, cy + 100.0D)), Double.valueOf(cz),

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "PPP",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "ucdependencias:blindagem_desh"
+    },
+    "P": {
+      "item": "galacticraftcore:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ucdependencias:cano_desh_protegido"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "CWC",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "ucdependencias:blindagem_desh"
+    },
+    "C": {
+      "item": "ucdependencias:cano_desh_protegido"
+    },
+    "W": {
+      "item": "galacticraftcore:basic_item",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "ucdependencias:cano_energia"
+  }
+}

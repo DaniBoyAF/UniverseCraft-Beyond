@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "PPP",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "ucdependencias:blindagem_aco"
+    },
+    "P": {
+      "item": "galacticraftcore:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ucdependencias:bloco_canos"
+  }
+}

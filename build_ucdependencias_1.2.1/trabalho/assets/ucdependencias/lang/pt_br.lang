@@ -11,17 +11,17 @@ tile.ucdependencias.blindagem_desh.name=Blindagem de Desh
 tile.ucdependencias.blindagem_chumbo.name=Blindagem de Chumbo Anti-Radiacao
 tile.ucdependencias.blindagem_termica.name=Blindagem Termica
 tile.ucdependencias.blindagem_suprema.name=Blindagem Suprema
-tile.ucdependencias.bomba_nuclear.name=Bomba Nuclear
-tooltip.ucdependencias.bomba_nuclear.1=Raio: 10 blocos (com fogo e pulso de radiacao HBM)
-tooltip.ucdependencias.bomba_nuclear.2=Mao vazia/redstone arma (5s); Shift+clique desarma
-tooltip.ucdependencias.bomba_nuclear.3=Chumbo/concreto do HBM segura a borda e reduz RAD
-
-tile.ucdependencias.bomba_antimateria.name=Bomba de Antimateria
-tooltip.ucdependencias.bomba_antimateria.1=Raio: 15 blocos (cratera limpa e pulso de radiacao HBM)
-tooltip.ucdependencias.bomba_antimateria.2=Mao vazia/redstone arma (6s); Shift+clique desarma
-tooltip.ucdependencias.bomba_antimateria.3=Chumbo/concreto do HBM segura a borda e reduz RAD
+tile.ucdependencias.sundial.name=Sundial
+tooltip.ucdependencias.sundial.1=Termonuclear 10 Gigatons — raio: 2.924 blocos (base Tsar 50 MT)
+tooltip.ucdependencias.sundial.2=Mao vazia/redstone arma (8s); Shift+clique desarma
+tooltip.ucdependencias.sundial.3=Escavacao persistente sob demanda por chunk
 
 tile.ucdependencias.leviata.name=Leviatã
-tooltip.ucdependencias.leviata.1=30 Gigatons — raio: 4.217 blocos (base Tsar 50 MT)
+tooltip.ucdependencias.leviata.1=Termonuclear 30 Gigatons — raio: 4.217 blocos (base Tsar 50 MT)
 tooltip.ucdependencias.leviata.2=Mao vazia/redstone arma (10s); Shift+clique desarma
 tooltip.ucdependencias.leviata.3=Escavacao persistente sob demanda por chunk
+
+tile.ucdependencias.behemoth.name=Behemoth
+tooltip.ucdependencias.behemoth.1=Termonuclear 400 Teratons — raio: 100.000 blocos (base Tsar 50 MT)
+tooltip.ucdependencias.behemoth.2=Mao vazia/redstone arma (15s); Shift+clique desarma
+tooltip.ucdependencias.behemoth.3=Escavacao persistente sob demanda por chunk

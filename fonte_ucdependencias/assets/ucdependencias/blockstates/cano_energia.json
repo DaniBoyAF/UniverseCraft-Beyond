@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "ucdependencias:cano_energia"
+    }
+  }
+}

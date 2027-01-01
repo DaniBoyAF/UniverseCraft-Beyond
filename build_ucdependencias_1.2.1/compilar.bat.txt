@@ -8,11 +8,19 @@ del /q ucdependencias-1.12.2-1.2.1.zip 2>nul
 echo === java === >> compilar.log
 "%JDK%\java.exe" -version >> compilar.log 2>&1
 echo === extraindo fonte === >> compilar.log
-if exist trabalho rmdir /s /q trabalho
+if exist trabalho\src\uc\dependencias\DependenciasMod.java goto fonte_pronta
+if exist trabalho (
+    echo ERRO: trabalho existe mas parece incompleto; preservado sem alteracoes. >> compilar.log
+    echo ERRO: pasta trabalho incompleta; nada foi apagado. Confira compilar.log.
+    goto fim
+)
 mkdir trabalho
 cd trabalho
 "%JDK%\jar.exe" xf ..\fonte-ucdependencias-1.2.1.zip >> ..\compilar.log 2>&1
 if errorlevel 1 goto erro
+cd ..
+:fonte_pronta
+cd trabalho
 mkdir build\stubs
 mkdir build\classes
 echo === compilando stubs === >> ..\compilar.log

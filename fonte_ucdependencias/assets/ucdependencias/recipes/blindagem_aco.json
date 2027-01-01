@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["PPP", "PCP", "PPP"], "key": {"P": {"item": "hbm:plate_steel"}, "C": {"item": "galacticraftcore:basic_item", "data": 9}}, "result": {"item": "ucdependencias:blindagem_aco"}}

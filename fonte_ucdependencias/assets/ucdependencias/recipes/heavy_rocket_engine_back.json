@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ucdependencias:heavy_rocket_engine"
+    }
+  ],
+  "result": {
+    "item": "galacticraftplanets:item_basic_asteroids",
+    "data": 1
+  }
+}

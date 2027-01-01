@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "ucdependencias",
+    "name": "UniverseCraft Dependencias",
+    "description": "Liga Galacticraft x HBM x GalaxySpace: placa pesada exige hbm:plate_steel; stamps da prensa com itens do GC; motores colocaveis Tier 1-7 (T4 fissao vareta de uranio, T5 Orion cargas nucleares + radiacao, T6 fusao deuterio+tritio, T7 antimateria, ionico a gas) com tanque/entrada filtrada pelo bloco de canos; blindagens; radiacao espacial; /ucaltura ate y=1000. Aneis de Saturno navegaveis: dimensao -2207 filha de Saturno no mapa celeste (Tier 5), gelo/rocha, microgravidade, radiacao, /ucaneis.",
+    "version": "2.3.4",
+    "mcversion": "1.12.2",
+    "authorList": [
+      "Daniel / Muso"
+    ],
+    "dependencies": [
+      "galacticraftcore",
+      "galacticraftplanets",
+      "hbm",
+      "galaxyspace"
+    ]
+  }
+]
